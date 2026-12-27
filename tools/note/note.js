@@ -8,6 +8,7 @@ const SKIP_DELETE_KEY = "tbxm_notes_skip_delete_confirm";
 const WORD_COUNT_KEY = "tbxm_notes_show_word_count";
 const FOLDERS_ENABLED_KEY = "tbxm_notes_folders_enabled";
 const INCOGNITO_KEY = "tbxm_notes_incognito";
+const LIVE_PREVIEW_KEY = "tbxm_notes_live_preview";
 const INCOGNITO_SESSION_COOKIE = "tbxm_notes_session";
 const TBXM_MAGIC = "TBXM1";
 const TBXM_ENCRYPTED_MAGIC = "TBXM2";
@@ -26,6 +27,7 @@ const elements = {
   editorView: document.getElementById("editor-view"),
   titleInput: document.getElementById("note-title"),
   contentInput: document.getElementById("note-content"),
+  liveContainer: document.getElementById("note-content-live"),
   dateDisplay: document.getElementById("note-date"),
   deleteBtn: document.getElementById("delete-btn"),
   createBtn: document.getElementById("create-btn"),
@@ -52,6 +54,7 @@ const elements = {
   statusBar: document.getElementById("editor-status"),
   wordCountToggle: document.getElementById("setting-show-word-count"),
   foldersToggle: document.getElementById("setting-enable-folders"),
+  livePreviewToggle: document.getElementById("setting-live-preview"),
   deleteModal: document.getElementById("delete-modal"),
   deleteModalTitle: document.getElementById("delete-modal-title"),
   deleteModalMessage: document.getElementById("delete-modal-message"),
@@ -118,6 +121,8 @@ let skipDeleteConfirm = localStorage.getItem(SKIP_DELETE_KEY) === "true";
 let showWordCount = localStorage.getItem(WORD_COUNT_KEY) !== "false";
 let foldersEnabled = localStorage.getItem(FOLDERS_ENABLED_KEY) !== "false";
 let incognitoMode = localStorage.getItem(INCOGNITO_KEY) === "true";
+let livePreviewEnabled = localStorage.getItem(LIVE_PREVIEW_KEY) === "true";
+let liveEditor = null;
 let locked = false;
 let passwordState = null;
 let persistQueue = Promise.resolve();
@@ -128,11 +133,59 @@ let passwordNextAttemptAt = 0;
 let passwordMigrationOnSuccess = null;
 
 function getContent() {
-  return elements.contentInput.value;
+  return liveEditor ? liveEditor.getValue() : elements.contentInput.value;
 }
 
 function setContent(text) {
-  elements.contentInput.value = text;
+  if (liveEditor) liveEditor.setValue(text, activeNoteId);
+  else elements.contentInput.value = text;
+}
+
+function focusContent() {
+  (liveEditor || elements.contentInput).focus();
+}
+
+function handleContentInput() {
+  scheduleAutoSave();
+  updateWordCount();
+}
+
+function saveNow() {
+  clearTimeout(saveTimeout);
+  saveTimeout = null;
+  saveCurrentNote();
+  renderList();
+  showNotification("Note saved!");
+}
+
+async function applyLivePreviewState() {
+  if (!livePreviewEnabled) {
+    if (!liveEditor) return;
+    elements.contentInput.value = liveEditor.getValue();
+    liveEditor.destroy();
+    liveEditor = null;
+    elements.liveContainer.hidden = true;
+    elements.contentInput.hidden = false;
+    return;
+  }
+
+  try {
+    const { createLivePreview } = await import("./live-preview.js");
+    if (!livePreviewEnabled || liveEditor) return;
+    liveEditor = createLivePreview({
+      parent: elements.liveContainer,
+      doc: elements.contentInput.value,
+      noteId: activeNoteId,
+      placeholderText: elements.contentInput.placeholder,
+      onChange: handleContentInput,
+      onSave: saveNow,
+    });
+    elements.contentInput.hidden = true;
+    elements.liveContainer.hidden = false;
+  } catch (e) {
+    console.error("Failed to load Markdown Live Preview", e);
+    showNotification("Could not load Markdown Live Preview");
+  }
 }
 
 async function init() {
@@ -142,6 +195,7 @@ async function init() {
   elements.skipDeleteConfirm.checked = skipDeleteConfirm;
   elements.wordCountToggle.checked = showWordCount;
   elements.foldersToggle.checked = foldersEnabled;
+  elements.livePreviewToggle.checked = livePreviewEnabled;
   elements.incognitoToggle.checked = incognitoMode;
   renderPrivacyState();
 
@@ -166,6 +220,7 @@ function finishInit() {
   applyFoldersState();
   applyWordCountVisibility();
   updateWordCount();
+  applyLivePreviewState();
   setupStorageModal();
 }
 
@@ -892,6 +947,8 @@ function deleteAllNotesAndSettings() {
   elements.skipDeleteConfirm.checked = skipDeleteConfirm;
   elements.wordCountToggle.checked = showWordCount;
   elements.foldersToggle.checked = foldersEnabled;
+  elements.livePreviewToggle.checked = livePreviewEnabled;
+  applyLivePreviewState();
   applyFoldersState();
   renderPrivacyState();
   showEditorEmpty();
@@ -899,17 +956,20 @@ function deleteAllNotesAndSettings() {
 }
 
 function resetAllSettings() {
-  [SKIP_DELETE_KEY, WORD_COUNT_KEY, FOLDERS_ENABLED_KEY, INCOGNITO_KEY].forEach((key) =>
-    localStorage.removeItem(key)
+  [SKIP_DELETE_KEY, WORD_COUNT_KEY, FOLDERS_ENABLED_KEY, LIVE_PREVIEW_KEY, INCOGNITO_KEY].forEach(
+    (key) => localStorage.removeItem(key)
   );
   skipDeleteConfirm = false;
   showWordCount = true;
   foldersEnabled = true;
+  livePreviewEnabled = false;
   incognitoMode = false;
   elements.skipDeleteConfirm.checked = skipDeleteConfirm;
   elements.wordCountToggle.checked = showWordCount;
   elements.foldersToggle.checked = foldersEnabled;
+  elements.livePreviewToggle.checked = livePreviewEnabled;
   elements.incognitoToggle.checked = incognitoMode;
+  applyLivePreviewState();
   applyFoldersState();
   applyWordCountVisibility();
   showNotification("All settings reset");
@@ -932,6 +992,7 @@ function buildExportData({ withNotes, withSettings }) {
       skipDeleteConfirm,
       showWordCount,
       foldersEnabled,
+      livePreviewEnabled,
       incognitoMode,
     };
   }
@@ -1090,10 +1151,14 @@ async function applyImport(data, fileEncryption = null) {
     localStorage.setItem(SKIP_DELETE_KEY, skipDeleteConfirm);
     localStorage.setItem(WORD_COUNT_KEY, showWordCount);
     localStorage.setItem(FOLDERS_ENABLED_KEY, foldersEnabled);
+    livePreviewEnabled = s.livePreviewEnabled === true;
+    localStorage.setItem(LIVE_PREVIEW_KEY, livePreviewEnabled);
     setIncognitoMode(s.incognitoMode === true && !isPasswordEnabled());
     elements.skipDeleteConfirm.checked = skipDeleteConfirm;
     elements.wordCountToggle.checked = showWordCount;
     elements.foldersToggle.checked = foldersEnabled;
+    elements.livePreviewToggle.checked = livePreviewEnabled;
+    applyLivePreviewState();
   }
 
   applyFoldersState();
@@ -1518,24 +1583,19 @@ function setupEventListeners() {
   });
 
   elements.titleInput.addEventListener("input", scheduleAutoSave);
-  elements.contentInput.addEventListener("input", scheduleAutoSave);
-  elements.contentInput.addEventListener("input", updateWordCount);
+  elements.contentInput.addEventListener("input", handleContentInput);
 
   elements.titleInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === "Tab") {
       e.preventDefault();
-      elements.contentInput.focus();
+      focusContent();
     }
   });
 
   elements.contentInput.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "s") {
       e.preventDefault();
-      clearTimeout(saveTimeout);
-      saveTimeout = null;
-      saveCurrentNote();
-      renderList();
-      showNotification("Note saved!");
+      saveNow();
     }
   });
 
@@ -1729,6 +1789,12 @@ function setupEventListeners() {
     foldersEnabled = elements.foldersToggle.checked;
     localStorage.setItem(FOLDERS_ENABLED_KEY, foldersEnabled);
     applyFoldersState();
+  });
+
+  elements.livePreviewToggle.addEventListener("change", () => {
+    livePreviewEnabled = elements.livePreviewToggle.checked;
+    localStorage.setItem(LIVE_PREVIEW_KEY, livePreviewEnabled);
+    applyLivePreviewState();
   });
 
   elements.incognitoToggle.addEventListener("change", () => {
@@ -1936,13 +2002,20 @@ function purgeNotesData() {
   localStorage.removeItem(PRIVACY_KEY);
   passwordState = null;
   enqueueStorageTask(() => {
-    [STORAGE_KEY, FOLDERS_KEY, MODAL_KEY, SKIP_DELETE_KEY, WORD_COUNT_KEY, FOLDERS_ENABLED_KEY].forEach(
-      (key) => localStorage.removeItem(key)
-    );
+    [
+      STORAGE_KEY,
+      FOLDERS_KEY,
+      MODAL_KEY,
+      SKIP_DELETE_KEY,
+      WORD_COUNT_KEY,
+      FOLDERS_ENABLED_KEY,
+      LIVE_PREVIEW_KEY,
+    ].forEach((key) => localStorage.removeItem(key));
   });
   skipDeleteConfirm = false;
   showWordCount = true;
   foldersEnabled = true;
+  livePreviewEnabled = false;
 }
 
 function setIncognitoMode(enabled) {

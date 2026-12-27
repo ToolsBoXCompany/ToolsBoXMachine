@@ -76,6 +76,12 @@
           padding: 1rem 1rem 7rem;
           font-size: 0.9rem;
         }
+        .note-content-live .cm-editor {
+          font-size: 0.9rem;
+        }
+        .note-content-live .cm-editor .cm-content {
+          padding: 1rem 1rem 7rem;
+        }
         .editor-status {
           bottom: 0.55rem;
           right: 0.35rem;
@@ -180,6 +186,200 @@
 
       .note-content-input::placeholder {
         color: #475569;
+      }
+
+      .note-content-live {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .note-content-live[hidden],
+      .note-content-input[hidden] {
+        display: none;
+      }
+
+      .note-content-live .cm-editor {
+        flex: 1;
+        min-height: 0;
+        color: #e2e8f0;
+        font-size: 1rem;
+      }
+
+      .note-content-live .cm-editor.cm-focused {
+        outline: none;
+      }
+
+      .note-content-live .cm-editor .cm-scroller {
+        font-family: inherit;
+        line-height: 1.7;
+      }
+
+      .note-content-live .cm-editor .cm-content {
+        padding: 1.5rem 1.5rem 15rem;
+        caret-color: #e2e8f0;
+      }
+
+      .note-content-live .cm-editor .cm-line {
+        padding: 0;
+      }
+
+      .note-content-live .cm-placeholder {
+        color: #475569;
+      }
+
+      .cm-md-mark,
+      .cm-md-list-mark,
+      .cm-md-bullet {
+        color: #64748b;
+      }
+
+      .cm-md-heading {
+        color: white;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .cm-md-h1 {
+        font-size: 1.8em;
+      }
+
+      .cm-md-h2 {
+        font-size: 1.5em;
+      }
+
+      .cm-md-h3 {
+        font-size: 1.3em;
+      }
+
+      .cm-md-h4 {
+        font-size: 1.15em;
+      }
+
+      .cm-md-h6 {
+        color: #94a3b8;
+      }
+
+      .cm-md-strong {
+        font-weight: 700;
+        color: white;
+      }
+
+      .cm-md-em {
+        font-style: italic;
+      }
+
+      .cm-md-strike,
+      .cm-md-task-done {
+        text-decoration: line-through;
+      }
+
+      .cm-md-task-done {
+        color: #64748b;
+      }
+
+      .cm-md-highlight {
+        background: rgba(234, 179, 8, 0.35);
+        color: inherit;
+        border-radius: 0.2rem;
+      }
+
+      .cm-md-code,
+      .cm-md-codeblock,
+      .cm-md-tableline {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+      }
+
+      .cm-md-code {
+        background: rgba(148, 163, 184, 0.16);
+        border-radius: 0.3rem;
+        padding: 0.1em 0.3em;
+      }
+
+      .note-content-live .cm-editor .cm-line.cm-md-codeblock {
+        background: rgba(2, 6, 23, 0.45);
+        padding: 0 0.9rem;
+      }
+
+      .cm-md-codeblock-first {
+        border-radius: 0.5rem 0.5rem 0 0;
+      }
+
+      .cm-md-codeblock-last {
+        border-radius: 0 0 0.5rem 0.5rem;
+      }
+
+      .note-content-live .cm-editor .cm-line.cm-md-quote {
+        border-left: 3px solid var(--primary-color);
+        padding-left: 0.9rem;
+        color: #94a3b8;
+      }
+
+      .cm-md-link {
+        color: #60a5fa;
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+
+      .cm-md-link[data-href] {
+        cursor: pointer;
+      }
+
+      .cm-md-hr {
+        display: inline-block;
+        width: 100%;
+        vertical-align: middle;
+        border-top: 2px solid #334155;
+      }
+
+      .cm-md-task {
+        width: 1em;
+        height: 1em;
+        margin: 0 0.15em 0 0;
+        vertical-align: -0.12em;
+        accent-color: var(--primary-color);
+        cursor: pointer;
+      }
+
+      .cm-md-table-wrap {
+        overflow-x: auto;
+        padding: 0.4rem 0;
+        cursor: text;
+      }
+
+      .cm-md-table {
+        border-collapse: collapse;
+      }
+
+      .cm-md-table th,
+      .cm-md-table td {
+        border: 1px solid #334155;
+        padding: 0.3rem 0.75rem;
+        min-width: 3rem;
+      }
+
+      .cm-md-table th {
+        background: rgba(15, 23, 42, 0.8);
+        color: white;
+        font-weight: 600;
+      }
+
+      .beta-badge {
+        display: inline-block;
+        vertical-align: 0.1em;
+        margin-left: 0.4rem;
+        padding: 0.05rem 0.45rem;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #eab308;
+        background: rgba(234, 179, 8, 0.14);
+        border: 1px solid rgba(234, 179, 8, 0.4);
+        border-radius: 999px;
       }
 
       .editor-status {
@@ -1218,6 +1418,7 @@
             class="note-content-input"
             placeholder="Start writing..."
           ></textarea>
+          <div id="note-content-live" class="note-content-live" hidden></div>
         </div>
 
         <div class="editor-status" id="editor-status"></div>
@@ -1298,6 +1499,16 @@
               </div>
               <label class="toggle-switch">
                 <input type="checkbox" id="setting-enable-folders" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-card">
+              <div class="setting-card-info">
+                <div class="setting-card-title">Markdown Live Preview <span class="beta-badge">BETA</span></div>
+                <div class="setting-card-desc">Format Markdown as you type. This feature is still in beta and may not work as expected. When off, notes are plain text</div>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="setting-live-preview" />
                 <span class="toggle-slider"></span>
               </label>
             </div>
