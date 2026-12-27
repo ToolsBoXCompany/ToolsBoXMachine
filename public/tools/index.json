@@ -163,6 +163,14 @@
       }
     },
     {
+      "url": "/pages/licenses",
+      "name": "Licenses",
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.5"
+      }
+    },
+    {
       "url": "/tools/new-year-countdown/new-year-countdown-fr",
       "name": "Compte à rebours Nouvel An 2027 (FR)",
       "sitemap": {

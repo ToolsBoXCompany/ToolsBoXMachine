@@ -46,6 +46,7 @@ PAGE_META = {
     "terms": ("Terms of Service", "📜", "Free, open source tools for everyone, no strings attached."),
     "philosophy": ("Philosophy", "💡", "Privacy-first, open source, no trackers and no accounts."),
     "legal": ("Legal Notice", "⚖️", "Publisher and hosting information for ToolsBoXMachine."),
+    "licenses": ("Licenses", "📄", "Open-source libraries used by ToolsBoXMachine."),
     "app": ("ToolsBoXApp (TBXA)", "📦", "Every ToolsBoXMachine tool as a local Linux and Windows app, fully offline."),
 }
 
