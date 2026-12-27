@@ -211,9 +211,9 @@ function showEditorMenu(e) {
       button.setAttribute("aria-pressed", String(active));
     });
   }
-  const empty = !getSelectedText();
-  elements.editorMenu.querySelectorAll('[data-edit="cut"], [data-edit="copy"]').forEach((item) => {
-    item.classList.toggle("disabled", empty);
+  const context = getSelectedText() ? "selection" : "no-selection";
+  elements.editorMenu.querySelectorAll("[data-when]").forEach((item) => {
+    item.hidden = item.dataset.when !== context;
   });
 
   const menu = elements.editorMenu;
@@ -239,7 +239,7 @@ function setupEditorMenu() {
   });
   elements.editorMenu.addEventListener("click", (e) => {
     const item = e.target.closest("[data-format], [data-edit]");
-    if (!item || item.classList.contains("disabled")) return;
+    if (!item) return;
     hideEditorMenu();
     if (item.dataset.edit) runEditAction(item.dataset.edit);
     else if (liveEditor) liveEditor.format(item.dataset.format);

@@ -63,12 +63,7 @@ function overlappingNodes(state, name, from, to) {
 
 // Inline markers can't cross lines, so a selection is formatted one line at a time.
 function inlineSegments(state) {
-  const { from, to, empty } = state.selection.main;
-  if (empty) {
-    const word = state.wordAt(from);
-    return word ? [{ from: word.from, to: word.to }] : [];
-  }
-
+  const { from, to } = state.selection.main;
   const segments = [];
   for (const line of selectedLines(state)) {
     let start = Math.max(from, line.from);
@@ -97,23 +92,8 @@ function removeMarks(node, markName) {
 
 function toggleInline(view, { node: name, mark, token }) {
   const { state } = view;
-  const { from, to, empty, head } = state.selection.main;
-
-  const atCursor = empty && findEnclosing(state, name, from, to);
-  if (atCursor) {
-    dispatch(view, removeMarks(atCursor, mark));
-    return;
-  }
-
   const segments = inlineSegments(state);
-  if (!segments.length) {
-    view.dispatch({
-      changes: { from, insert: token + token },
-      selection: { anchor: from + token.length },
-      userEvent: "input.format",
-    });
-    return;
-  }
+  if (!segments.length) return;
 
   const enclosing = segments.map((s) => findEnclosing(state, name, s.from, s.to));
   if (enclosing.every(Boolean)) {
@@ -139,7 +119,6 @@ function toggleInline(view, { node: name, mark, token }) {
   dispatch(view, changes, (changeSet) => {
     const start = wrapped[0].from;
     const end = wrapped[wrapped.length - 1].to;
-    if (empty) return EditorSelection.cursor(changeSet.mapPos(head, head === start ? 1 : -1));
     return EditorSelection.range(changeSet.mapPos(start, 1), changeSet.mapPos(end, -1));
   });
 }
@@ -158,12 +137,15 @@ function toggleLink(view) {
     return;
   }
 
-  const { from, to } = inlineSegments(state)[0] || { from: main.from, to: main.from };
+  const segment = inlineSegments(state)[0];
+  if (!segment) return;
+
+  const { from, to } = segment;
   const text = state.sliceDoc(from, to);
   const isUrl = URL_ONLY.test(text);
   const insert = isUrl ? `[](${text})` : `[${text}](url)`;
   let selection = { anchor: from + 1 };
-  if (!isUrl && text) selection = { anchor: from + text.length + 3, head: from + text.length + 6 };
+  if (!isUrl) selection = { anchor: from + text.length + 3, head: from + text.length + 6 };
 
   view.dispatch({ changes: { from, to, insert }, selection, userEvent: "input.format" });
 }
