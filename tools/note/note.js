@@ -38,6 +38,8 @@ const elements = {
   modalCloseBtn: document.getElementById("modal-close-btn"),
   dontShowCheckbox: document.getElementById("modal-dont-show"),
   contextMenu: document.getElementById("context-menu"),
+  editorMenu: document.getElementById("editor-menu"),
+  editorMenuFormat: document.getElementById("editor-menu-format"),
   ctxCreate: document.getElementById("ctx-create"),
   ctxNewFolder: document.getElementById("ctx-new-folder"),
   ctxNewSubfolder: document.getElementById("ctx-new-subfolder"),
@@ -150,6 +152,110 @@ function handleContentInput() {
   updateWordCount();
 }
 
+function getSelectedText() {
+  if (liveEditor) return liveEditor.getSelection();
+  const { value, selectionStart, selectionEnd } = elements.contentInput;
+  return value.slice(selectionStart, selectionEnd);
+}
+
+function replaceSelectedText(text) {
+  if (liveEditor) {
+    liveEditor.replaceSelection(text);
+    return;
+  }
+  // execCommand keeps the textarea's native undo history.
+  elements.contentInput.focus();
+  document.execCommand(text ? "insertText" : "delete", false, text);
+}
+
+async function runEditAction(action) {
+  if (action === "select-all") {
+    if (liveEditor) liveEditor.selectAll();
+    else {
+      elements.contentInput.focus();
+      elements.contentInput.select();
+    }
+    return;
+  }
+
+  try {
+    if (action === "paste") {
+      const text = await navigator.clipboard.readText();
+      if (text) replaceSelectedText(text);
+      return;
+    }
+    const selected = getSelectedText();
+    if (!selected) return;
+    await navigator.clipboard.writeText(selected);
+    if (action === "cut") replaceSelectedText("");
+  } catch (e) {
+    console.error("Clipboard access failed", e);
+    const key = { cut: "X", copy: "C", paste: "V" }[action];
+    showNotification(`Clipboard blocked. Use Ctrl+${key} instead`);
+  }
+}
+
+function showEditorMenu(e) {
+  // Shift and long-press keep the browser menu, for spelling suggestions and touch selection.
+  if (e.shiftKey || e.pointerType === "touch") return;
+  e.preventDefault();
+  e.stopPropagation();
+  hideContextMenu();
+  focusContent();
+
+  elements.editorMenuFormat.hidden = !liveEditor;
+  if (liveEditor) {
+    elements.editorMenuFormat.querySelectorAll("[data-format]").forEach((button) => {
+      const active = liveEditor.isFormatActive(button.dataset.format);
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+  const empty = !getSelectedText();
+  elements.editorMenu.querySelectorAll('[data-edit="cut"], [data-edit="copy"]').forEach((item) => {
+    item.classList.toggle("disabled", empty);
+  });
+
+  const menu = elements.editorMenu;
+  menu.classList.add("show");
+  const { offsetWidth, offsetHeight } = menu;
+  menu.style.left = Math.max(8, Math.min(e.clientX, window.innerWidth - offsetWidth - 8)) + "px";
+  menu.style.top = Math.max(8, Math.min(e.clientY, window.innerHeight - offsetHeight - 8)) + "px";
+}
+
+function hideEditorMenu() {
+  elements.editorMenu.classList.remove("show");
+}
+
+function setupEditorMenu() {
+  elements.contentInput.addEventListener("contextmenu", showEditorMenu);
+  elements.liveContainer.addEventListener("contextmenu", showEditorMenu);
+
+  // Keeps focus and the selection in the editor while using the menu.
+  elements.editorMenu.addEventListener("mousedown", (e) => e.preventDefault());
+  elements.editorMenu.addEventListener("contextmenu", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  });
+  elements.editorMenu.addEventListener("click", (e) => {
+    const item = e.target.closest("[data-format], [data-edit]");
+    if (!item || item.classList.contains("disabled")) return;
+    hideEditorMenu();
+    if (item.dataset.edit) runEditAction(item.dataset.edit);
+    else if (liveEditor) liveEditor.format(item.dataset.format);
+  });
+
+  document.addEventListener("pointerdown", (e) => {
+    if (!elements.editorMenu.contains(e.target)) hideEditorMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Shift") hideEditorMenu();
+  });
+  window.addEventListener("wheel", hideEditorMenu, { passive: true });
+  window.addEventListener("resize", hideEditorMenu);
+  window.addEventListener("blur", hideEditorMenu);
+}
+
 function saveNow() {
   clearTimeout(saveTimeout);
   saveTimeout = null;
@@ -191,6 +297,7 @@ async function applyLivePreviewState() {
 async function init() {
   handleIncognitoSession();
   setupEventListeners();
+  setupEditorMenu();
   setupSettingsTabs();
   elements.skipDeleteConfirm.checked = skipDeleteConfirm;
   elements.wordCountToggle.checked = showWordCount;

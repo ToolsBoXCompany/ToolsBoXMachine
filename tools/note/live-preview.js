@@ -25,6 +25,7 @@ import {
   placeholder,
   syntaxTree,
 } from "./codemirror.js";
+import { applyFormat, isFormatActive } from "./format.js";
 
 const SPACE_OR_EDGE = /^$|\s/;
 const PUNCTUATION = /[\p{P}\p{S}]/u;
@@ -259,9 +260,9 @@ class TableWidget extends WidgetType {
 
     wrapper.append(table);
     wrapper.addEventListener("mousedown", (e) => {
-      if (e.button !== 0) return;
+      if (e.button === 1 || (e.button === 2 && e.shiftKey)) return;
       e.preventDefault();
-      const link = e.target.closest("[data-href]");
+      const link = e.button === 0 && e.target.closest("[data-href]");
       if (link) {
         openLink(link.dataset.href);
         return;
@@ -486,6 +487,15 @@ const livePreviewField = StateField.define({
 
 const pointerHandlers = EditorView.domEventHandlers({
   mousedown(event, view) {
+    // Place the cursor for the context menu before revealed syntax can shift the text.
+    if (event.button === 2 && !event.shiftKey) {
+      const pos = view.posAtCoords({ x: event.clientX, y: event.clientY });
+      const { from, to, empty } = view.state.selection.main;
+      event.preventDefault();
+      view.focus();
+      if (pos !== null && (empty || pos < from || pos > to)) view.dispatch({ selection: { anchor: pos } });
+      return true;
+    }
     if (event.button !== 0) return false;
 
     const link = event.target.closest(".cm-md-link[data-href]");
@@ -602,6 +612,28 @@ export function createLivePreview({ parent, doc, noteId, placeholderText, onChan
     },
 
     focus: () => view.focus(),
+
+    format(action) {
+      view.focus();
+      applyFormat(view, action);
+    },
+
+    isFormatActive: (action) => isFormatActive(view, action),
+
+    getSelection: () => view.state.sliceDoc(view.state.selection.main.from, view.state.selection.main.to),
+
+    replaceSelection(text) {
+      view.focus();
+      view.dispatch(view.state.replaceSelection(text), {
+        scrollIntoView: true,
+        userEvent: text ? "input.paste" : "delete.cut",
+      });
+    },
+
+    selectAll() {
+      view.focus();
+      view.dispatch({ selection: { anchor: 0, head: view.state.doc.length } });
+    },
 
     destroy: () => view.destroy(),
   };
