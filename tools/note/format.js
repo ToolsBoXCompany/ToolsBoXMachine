@@ -185,10 +185,33 @@ function toggleLineFormat(view, kind) {
   dispatch(view, changes);
 }
 
+// A table needs blank lines around it to stay a block of its own.
+function insertTable(view) {
+  const { doc } = view.state;
+  const line = doc.lineAt(view.state.selection.main.to);
+  const blank = !line.text.trim();
+  const filled = (n) => n >= 1 && n <= doc.lines && doc.line(n).text.trim() !== "";
+
+  const prefix = !blank ? "\n\n" : filled(line.number - 1) ? "\n" : "";
+  const suffix = filled(line.number + 1) ? "\n" : "";
+  const from = blank ? line.from : line.to;
+  const table = "| Column 1 | Column 2 |\n| --- | --- |\n|  |  |";
+  // Selects "Column 1" so it can be typed over.
+  const anchor = from + prefix.length + 2;
+
+  view.dispatch({
+    changes: { from, to: line.to, insert: prefix + table + suffix },
+    selection: { anchor, head: anchor + "Column 1".length },
+    scrollIntoView: true,
+    userEvent: "input.format",
+  });
+}
+
 export function applyFormat(view, action) {
   if (INLINE[action]) toggleInline(view, INLINE[action]);
   else if (LINE_PREFIX[action]) toggleLineFormat(view, action);
   else if (action === "link") toggleLink(view);
+  else if (action === "table") insertTable(view);
 }
 
 export function isFormatActive(view, action) {

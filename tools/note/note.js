@@ -205,7 +205,7 @@ function showEditorMenu(e) {
 
   elements.editorMenuFormat.hidden = !liveEditor;
   if (liveEditor) {
-    elements.editorMenuFormat.querySelectorAll("[data-format]").forEach((button) => {
+    elements.editorMenuFormat.querySelectorAll(".format-btn").forEach((button) => {
       const active = liveEditor.isFormatActive(button.dataset.format);
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
