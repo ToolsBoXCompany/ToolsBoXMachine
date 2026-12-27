@@ -354,8 +354,15 @@
         border-collapse: collapse;
       }
 
+      .cm-md-table th:focus,
+      .cm-md-table td:focus {
+        outline: 2px solid var(--primary-color);
+        outline-offset: -2px;
+      }
+
       .cm-md-table th,
       .cm-md-table td {
+        white-space: pre-wrap;
         border: 1px solid #334155;
         padding: 0.3rem 0.75rem;
         min-width: 3rem;
@@ -1851,11 +1858,27 @@
           Insert table
         </div>
       </div>
-      <div class="context-menu-item" role="menuitem" data-edit="cut" data-when="selection">
+      <div class="context-menu-item" role="menuitem" data-table="row-below" data-when="table">
+        Insert row below
+      </div>
+      <div class="context-menu-item" role="menuitem" data-table="column-right" data-when="table">
+        Insert column right
+      </div>
+      <div class="context-menu-item" role="menuitem" data-table="delete-row" data-when="table">
+        Delete row
+      </div>
+      <div class="context-menu-item" role="menuitem" data-table="delete-column" data-when="table">
+        Delete column
+      </div>
+      <div class="context-menu-item" role="menuitem" data-table="delete-table" data-when="table">
+        Delete table
+      </div>
+      <div class="context-menu-separator" data-when="table"></div>
+      <div class="context-menu-item" role="menuitem" data-edit="cut" data-when="selection table-selection">
         Cut
         <span class="context-menu-shortcut">Ctrl+X</span>
       </div>
-      <div class="context-menu-item" role="menuitem" data-edit="copy" data-when="selection">
+      <div class="context-menu-item" role="menuitem" data-edit="copy" data-when="selection table-selection">
         Copy
         <span class="context-menu-shortcut">Ctrl+C</span>
       </div>

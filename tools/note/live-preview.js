@@ -26,11 +26,19 @@ import {
   syntaxTree,
 } from "./codemirror.js";
 import { applyFormat, isFormatActive } from "./format.js";
+import {
+  INLINE_STYLES,
+  TableWidget,
+  focusTableCell,
+  openLink,
+  runTableAction,
+  safeHref,
+  saveHandler,
+} from "./table.js";
 
 const SPACE_OR_EDGE = /^$|\s/;
 const PUNCTUATION = /[\p{P}\p{S}]/u;
 const LIST_LINE = /^[\s>]*([-*+]|\d+[.)])(\s|$)/;
-const SAFE_URL = /^(https?:\/\/|mailto:)/i;
 
 const HighlightDelimiter = { resolve: "Highlight", mark: "HighlightMark" };
 
@@ -66,25 +74,6 @@ const markdownSupport = new Language(
   [],
   "markdown"
 );
-
-const INLINE_STYLES = {
-  Emphasis: { tag: "em", className: "cm-md-em", marks: "EmphasisMark" },
-  StrongEmphasis: { tag: "strong", className: "cm-md-strong", marks: "EmphasisMark" },
-  Strikethrough: { tag: "del", className: "cm-md-strike", marks: "StrikethroughMark" },
-  Highlight: { tag: "mark", className: "cm-md-highlight", marks: "HighlightMark" },
-  InlineCode: { tag: "code", className: "cm-md-code", marks: "CodeMark" },
-};
-
-function safeHref(url) {
-  const href = url.replace(/^<|>$/g, "");
-  if (SAFE_URL.test(href)) return href;
-  if (/^www\./i.test(href)) return `https://${href}`;
-  return null;
-}
-
-function openLink(href) {
-  window.open(href, "_blank", "noopener,noreferrer");
-}
 
 class BulletWidget extends WidgetType {
   eq() {
@@ -156,133 +145,40 @@ class TaskWidget extends WidgetType {
   }
 }
 
-function renderInline(node, doc, parent) {
-  let pos = node.from;
-  const addText = (to) => {
-    if (to > pos) parent.append(doc.sliceString(pos, to));
-  };
-
-  for (let child = node.firstChild; child; child = child.nextSibling) {
-    addText(child.from);
-    pos = child.to;
-    const style = INLINE_STYLES[child.name];
-
-    if (style) {
-      const el = document.createElement(style.tag);
-      el.className = style.className;
-      renderInline(child, doc, el);
-      parent.append(el);
-    } else if (child.name === "Link" && child.getChild("URL")) {
-      const [open, close] = child.getChildren("LinkMark");
-      const url = child.getChild("URL");
-      const href = safeHref(doc.sliceString(url.from, url.to));
-      const link = document.createElement("span");
-      link.className = "cm-md-link";
-      if (href) link.dataset.href = href;
-      link.textContent = doc.sliceString(open.to, close.from);
-      parent.append(link);
-    } else if (child.name === "Escape") {
-      parent.append(doc.sliceString(child.from + 1, child.to));
-    } else if (!child.name.endsWith("Mark")) {
-      parent.append(doc.sliceString(child.from, child.to));
-    }
-  }
-  addText(node.to);
+function parse(state) {
+  return ensureSyntaxTree(state, state.doc.length, 100) || syntaxTree(state);
 }
 
-function rowCells(row) {
-  const cells = [];
-  let pending = null;
-  let first = true;
-  for (let child = row.firstChild; child; child = child.nextSibling) {
-    if (child.name === "TableDelimiter") {
-      if (!first) cells.push(pending);
-      pending = null;
-    } else if (child.name === "TableCell") {
-      pending = child;
-    }
-    first = false;
+// Top-level tables, as whole lines.
+function findTables(state) {
+  const tables = [];
+  for (let node = parse(state).topNode.firstChild; node; node = node.nextSibling) {
+    if (node.name !== "Table") continue;
+    tables.push({ from: state.doc.lineAt(node.from).from, to: state.doc.lineAt(node.to).to });
   }
-  if (pending) cells.push(pending);
-  return cells;
+  return tables;
 }
 
-function columnAlignments(delimiterRow) {
-  return delimiterRow
-    .replace(/^\s*\|/, "")
-    .replace(/\|\s*$/, "")
-    .split("|")
-    .map((cell) => {
-      const value = cell.trim();
-      if (value.startsWith(":") && value.endsWith(":")) return "center";
-      return value.endsWith(":") ? "right" : "left";
-    });
+// A table being written by hand stays as text until the cursor leaves it.
+function typedTable(value, tr) {
+  if (!tr.docChanged && !tr.selection) return value.typing;
+  const { state } = tr;
+  const head = state.selection.main.head;
+  // The line right after counts too: that is where the next row gets typed.
+  const table = findTables(state).find((t) => head > t.from && head <= t.to + 1);
+  if (!table) return null;
+  if (value.typing !== null && tr.changes.mapPos(value.typing) === table.from) return table.from;
+
+  // Pasted tables are rendered right away; only tables typed by hand stay as source.
+  const byHand = tr.docChanged && (tr.isUserEvent("input.type") || tr.isUserEvent("delete"));
+  const rendered = value.tables.some((t) => tr.changes.mapPos(t.from) === table.from);
+  return byHand && !rendered ? table.from : null;
 }
 
-class TableWidget extends WidgetType {
-  constructor(source, node, doc) {
-    super();
-    this.source = source;
-    this.node = node;
-    this.doc = doc;
-  }
-
-  eq(other) {
-    return other.source === this.source;
-  }
-
-  toDOM(view) {
-    const { node, doc } = this;
-    const wrapper = document.createElement("div");
-    wrapper.className = "cm-md-table-wrap";
-    const table = document.createElement("table");
-    table.className = "cm-md-table";
-
-    const delimiter = node.getChild("TableDelimiter");
-    const alignments = delimiter ? columnAlignments(doc.sliceString(delimiter.from, delimiter.to)) : [];
-    const header = node.getChild("TableHeader");
-    const rows = [header, ...node.getChildren("TableRow")].filter(Boolean);
-    const columns = alignments.length;
-
-    rows.forEach((row) => {
-      const tr = document.createElement("tr");
-      const cells = rowCells(row);
-      for (let i = 0; i < columns; i++) {
-        const td = document.createElement(row === header ? "th" : "td");
-        td.style.textAlign = alignments[i];
-        const cell = cells[i];
-        if (cell) renderInline(cell, doc, td);
-        td.dataset.offset = (cell ? cell.to : row.to) - node.from;
-        tr.append(td);
-      }
-      table.append(tr);
-    });
-
-    wrapper.append(table);
-    wrapper.addEventListener("mousedown", (e) => {
-      if (e.button === 1 || (e.button === 2 && e.shiftKey)) return;
-      e.preventDefault();
-      const link = e.button === 0 && e.target.closest("[data-href]");
-      if (link) {
-        openLink(link.dataset.href);
-        return;
-      }
-      const cell = e.target.closest("[data-offset]");
-      const start = view.posAtDOM(wrapper);
-      view.focus();
-      view.dispatch({ selection: { anchor: start + (cell ? Number(cell.dataset.offset) : 0) } });
-    });
-    return wrapper;
-  }
-
-  ignoreEvent() {
-    return true;
-  }
-}
-
-function buildDecorations(state, focused) {
+function buildDecorations(state, focused, typing) {
   const { doc, selection } = state;
   const ranges = [];
+  const tables = [];
 
   const touches = (from, to) => focused && selection.ranges.some((r) => r.from <= to && r.to >= from);
   const lineTouched = (from, to = from) => touches(doc.lineAt(from).from, doc.lineAt(to).to);
@@ -309,9 +205,7 @@ function buildDecorations(state, focused) {
     return pos;
   };
 
-  const tree = ensureSyntaxTree(state, doc.length, 100) || syntaxTree(state);
-
-  tree.iterate({
+  parse(state).iterate({
     enter: (ref) => {
       const { name, from, to } = ref;
       const node = ref.node;
@@ -437,10 +331,11 @@ function buildDecorations(state, focused) {
         case "Table": {
           const start = doc.lineAt(from).from;
           const end = doc.lineAt(to).to;
-          if (node.parent.name !== "Document" || touches(start, end)) {
+          if (node.parent.name !== "Document" || (focused && typing === start)) {
             lines(from, to, "cm-md-tableline");
             return;
           }
+          tables.push({ from: start, to: end });
           ranges.push(
             Decoration.replace({
               widget: new TableWidget(doc.sliceString(start, end), node, doc),
@@ -453,7 +348,8 @@ function buildDecorations(state, focused) {
     },
   });
 
-  return Decoration.set(ranges, true);
+  const atomic = Decoration.set(tables.map((t) => Decoration.replace({}).range(t.from, t.to)));
+  return { decorations: Decoration.set(ranges, true), tables, atomic };
 }
 
 const setFocused = StateEffect.define();
@@ -462,16 +358,17 @@ const External = Annotation.define();
 
 const livePreviewField = StateField.define({
   create(state) {
-    return { focused: false, pointerDown: false, decorations: buildDecorations(state, false) };
+    return { focused: false, pointerDown: false, typing: null, ...buildDecorations(state, false, null) };
   },
   update(value, tr) {
     let { focused, pointerDown } = value;
+    const typing = typedTable(value, tr);
     for (const effect of tr.effects) {
       if (effect.is(setFocused)) focused = effect.value;
       if (effect.is(setPointerDown)) pointerDown = effect.value;
     }
     // Revealing syntax mid-drag would shift the text under the pointer.
-    if (pointerDown && !tr.docChanged) return { ...value, focused, pointerDown };
+    if (pointerDown && !tr.docChanged) return { ...value, focused, pointerDown, typing };
 
     const changed =
       tr.docChanged ||
@@ -480,9 +377,35 @@ const livePreviewField = StateField.define({
       pointerDown !== value.pointerDown ||
       syntaxTree(tr.startState) !== syntaxTree(tr.state);
     if (!changed) return value;
-    return { focused, pointerDown, decorations: buildDecorations(tr.state, focused) };
+    return { focused, pointerDown, typing, ...buildDecorations(tr.state, focused, typing) };
   },
-  provide: (field) => EditorView.decorations.from(field, (value) => value.decorations),
+  provide: (field) => [
+    EditorView.decorations.from(field, (value) => value.decorations),
+    EditorView.atomicRanges.of((view) => view.state.field(field).atomic),
+  ],
+});
+
+// Text typed against a table would otherwise become part of it.
+const separateFromTables = EditorState.transactionFilter.of((tr) => {
+  if (!tr.docChanged || !tr.isUserEvent("input") || tr.isUserEvent("input.type.table")) return tr;
+
+  const { doc } = tr.startState;
+  const { tables } = tr.startState.field(livePreviewField);
+  const changes = [];
+  tr.changes.iterChanges((fromA, toA, fromB, toB, inserted) => {
+    const text = inserted.toString();
+    if (!text) return;
+    for (const { from, to } of tables) {
+      if (fromA === to) changes.push({ from: fromB, insert: text.startsWith("\n") ? "\n" : "\n\n" });
+      else if (fromA === to + 1 && !doc.lineAt(fromA).length && !text.startsWith("\n")) {
+        changes.push({ from: fromB, insert: "\n" });
+      } else if (toA === from) changes.push({ from: toB, insert: text.endsWith("\n") ? "\n" : "\n\n" });
+      else if (toA === from - 1 && !doc.lineAt(toA).length && !text.endsWith("\n")) {
+        changes.push({ from: toB, insert: "\n" });
+      }
+    }
+  });
+  return changes.length ? [tr, { changes, sequential: true }] : tr;
 });
 
 const pointerHandlers = EditorView.domEventHandlers({
@@ -497,6 +420,21 @@ const pointerHandlers = EditorView.domEventHandlers({
       return true;
     }
     if (event.button !== 0) return false;
+
+    // A table ending the note has no line box below it, so clicking there cannot place the caret.
+    const lastTable = view.state.field(livePreviewField).tables.at(-1);
+    if (event.target === view.contentDOM && lastTable?.to === view.state.doc.length) {
+      const wrapper = view.contentDOM.querySelector(".cm-md-table-wrap:last-of-type");
+      if (wrapper && event.clientY > wrapper.getBoundingClientRect().bottom) {
+        event.preventDefault();
+        view.dispatch({
+          changes: { from: lastTable.to, insert: "\n" },
+          selection: { anchor: lastTable.to + 1 },
+        });
+        view.focus();
+        return true;
+      }
+    }
 
     const link = event.target.closest(".cm-md-link[data-href]");
     if (link) {
@@ -524,26 +462,40 @@ function onListLine(command) {
   };
 }
 
-// Vertical motion jumps over block widgets, so step into a rendered table explicitly.
-function enterTable(forward) {
+function enterTable(direction) {
+  return (view) => {
+    const range = view.state.selection.main;
+    if (!range.empty) return false;
+    const { head } = range;
+    const forward = direction === "down" || direction === "right";
+    const vertical = direction === "down" || direction === "up";
+    const target = vertical ? view.moveVertically(range, forward).head : head + (forward ? 1 : -1);
+
+    const table = view.state.field(livePreviewField).tables.find(({ from, to }) =>
+      forward ? (head < from && target >= from) || head === from : (head > to && target <= to) || head === to
+    );
+    if (!table) return false;
+
+    const row = forward ? 0 : -1;
+    const column = direction === "left" ? view.state.doc.lineAt(table.to).text.split(/(?<!\\)\|/).length - 3 : 0;
+    return focusTableCell(view, table.from, row, Math.max(0, column));
+  };
+}
+
+// Deleting next to a table moves into it rather than removing it or merging text into it.
+function guardTable(backward) {
   return (view) => {
     const { doc, selection } = view.state;
-    const range = selection.main;
-    if (!range.empty) return false;
+    const { head, empty } = selection.main;
+    if (!empty) return false;
+    const line = doc.lineAt(head);
+    const gap = line.length ? 2 : 1;
 
-    const current = doc.lineAt(range.head).number;
-    const target = doc.lineAt(view.moveVertically(range, forward).head).number;
-    if (Math.abs(target - current) <= 1) return false;
-
-    const next = doc.line(current + (forward ? 1 : -1));
-    let isTable = false;
-    view.state.field(livePreviewField).decorations.between(next.from, next.to, (from, to, deco) => {
-      if (deco.spec.block && deco.spec.widget) isTable = true;
+    const table = view.state.field(livePreviewField).tables.find(({ from, to }) => {
+      if (backward) return head === to || (head === line.from && head > to && head - to <= gap);
+      return head === from || (head === line.to && head < from && from - head <= gap);
     });
-    if (!isTable) return false;
-
-    view.dispatch({ selection: { anchor: next.from }, scrollIntoView: true, userEvent: "select" });
-    return true;
+    return !!table && focusTableCell(view, table.from, backward ? -1 : 0, 0);
   };
 }
 
@@ -555,6 +507,8 @@ export function createLivePreview({ parent, doc, noteId, placeholderText, onChan
     markdownSupport.extension,
     indentUnit.of("\t"),
     livePreviewField,
+    separateFromTables,
+    saveHandler.of(onSave),
     pointerHandlers,
     EditorView.focusChangeEffect.of((_, focusing) => setFocused.of(focusing)),
     EditorView.lineWrapping,
@@ -573,8 +527,12 @@ export function createLivePreview({ parent, doc, noteId, placeholderText, onChan
           return true;
         },
       },
-      { key: "ArrowUp", run: enterTable(false) },
-      { key: "ArrowDown", run: enterTable(true) },
+      { key: "ArrowUp", run: enterTable("up") },
+      { key: "ArrowDown", run: enterTable("down") },
+      { key: "ArrowLeft", run: enterTable("left") },
+      { key: "ArrowRight", run: enterTable("right") },
+      { key: "Backspace", run: guardTable(true) },
+      { key: "Delete", run: guardTable(false) },
       { key: "Tab", run: onListLine(indentMore), shift: onListLine(indentLess) },
       ...markdownKeymap,
       ...historyKeymap,
@@ -616,7 +574,11 @@ export function createLivePreview({ parent, doc, noteId, placeholderText, onChan
     format(action) {
       view.focus();
       applyFormat(view, action);
+      // A new table starts with its first header selected.
+      if (action === "table") focusTableCell(view, view.state.selection.main.from, 0, 0, true);
     },
+
+    tableAction: (cell, action) => runTableAction(view, cell, action),
 
     isFormatActive: (action) => isFormatActive(view, action),
 

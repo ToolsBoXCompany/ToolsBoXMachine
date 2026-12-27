@@ -29,7 +29,11 @@ function selectedLines(state) {
   if (last > first && to === state.doc.line(last).from) last--;
 
   const lines = [];
-  for (let n = first; n <= last; n++) lines.push(state.doc.line(n));
+  for (let n = first; n <= last; n++) {
+    const line = state.doc.line(n);
+    // Markers added around a table row would break the table.
+    if (!findEnclosing(state, "Table", line.from, line.to)) lines.push(line);
+  }
   return lines;
 }
 
@@ -151,7 +155,8 @@ function toggleLink(view) {
 }
 
 function hasLineFormat(state, kind) {
-  return targetLines(state).every((line) => markerKind(BLOCK_PREFIX.exec(line.text)[3]) === kind);
+  const lines = targetLines(state);
+  return lines.length > 0 && lines.every((line) => markerKind(BLOCK_PREFIX.exec(line.text)[3]) === kind);
 }
 
 function toggleLineFormat(view, kind) {
@@ -178,12 +183,9 @@ function insertTable(view) {
   const suffix = filled(line.number + 1) ? "\n" : "";
   const from = blank ? line.from : line.to;
   const table = "| Column 1 | Column 2 |\n| --- | --- |\n|  |  |";
-  // Selects "Column 1" so it can be typed over.
-  const anchor = from + prefix.length + 2;
-
   view.dispatch({
     changes: { from, to: line.to, insert: prefix + table + suffix },
-    selection: { anchor, head: anchor + "Column 1".length },
+    selection: { anchor: from + prefix.length },
     scrollIntoView: true,
     userEvent: "input.format",
   });

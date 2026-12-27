@@ -128,6 +128,7 @@ let liveEditor = null;
 let locked = false;
 let passwordState = null;
 let persistQueue = Promise.resolve();
+let menuCell = null;
 let passwordPromptSubmit = null;
 let passwordPromptDismissable = true;
 let passwordPromptAttemptId = 0;
@@ -153,19 +154,21 @@ function handleContentInput() {
 }
 
 function getSelectedText() {
+  if (menuCell) return window.getSelection().toString();
   if (liveEditor) return liveEditor.getSelection();
   const { value, selectionStart, selectionEnd } = elements.contentInput;
   return value.slice(selectionStart, selectionEnd);
 }
 
 function replaceSelectedText(text) {
-  if (liveEditor) {
+  if (liveEditor && !menuCell) {
     liveEditor.replaceSelection(text);
     return;
   }
-  // execCommand keeps the textarea's native undo history.
-  elements.contentInput.focus();
-  document.execCommand(text ? "insertText" : "delete", false, text);
+  // execCommand keeps the native undo history and lets the table see the change.
+  (menuCell || elements.contentInput).focus();
+  const insert = menuCell ? text.replace(/\s*\n\s*/g, " ") : text;
+  document.execCommand(insert ? "insertText" : "delete", false, insert);
 }
 
 async function runEditAction(action) {
@@ -201,9 +204,11 @@ function showEditorMenu(e) {
   e.preventDefault();
   e.stopPropagation();
   hideContextMenu();
-  focusContent();
+  menuCell = liveEditor ? e.target.closest(".cm-md-table th, .cm-md-table td") : null;
+  if (menuCell) menuCell.focus();
+  else focusContent();
 
-  elements.editorMenuFormat.hidden = !liveEditor;
+  elements.editorMenuFormat.hidden = !liveEditor || !!menuCell;
   if (liveEditor) {
     elements.editorMenuFormat.querySelectorAll(".format-btn").forEach((button) => {
       const active = liveEditor.isFormatActive(button.dataset.format);
@@ -211,9 +216,12 @@ function showEditorMenu(e) {
       button.setAttribute("aria-pressed", String(active));
     });
   }
-  const context = getSelectedText() ? "selection" : "no-selection";
+  const selected = !!getSelectedText();
+  const contexts = menuCell
+    ? ["table", selected && "table-selection"]
+    : [selected ? "selection" : "no-selection"];
   elements.editorMenu.querySelectorAll("[data-when]").forEach((item) => {
-    item.hidden = item.dataset.when !== context;
+    item.hidden = !item.dataset.when.split(" ").some((when) => contexts.includes(when));
   });
 
   const menu = elements.editorMenu;
@@ -238,10 +246,11 @@ function setupEditorMenu() {
     e.stopPropagation();
   });
   elements.editorMenu.addEventListener("click", (e) => {
-    const item = e.target.closest("[data-format], [data-edit]");
+    const item = e.target.closest("[data-format], [data-edit], [data-table]");
     if (!item) return;
     hideEditorMenu();
-    if (item.dataset.edit) runEditAction(item.dataset.edit);
+    if (item.dataset.table) liveEditor.tableAction(menuCell, item.dataset.table);
+    else if (item.dataset.edit) runEditAction(item.dataset.edit);
     else if (liveEditor) liveEditor.format(item.dataset.format);
   });
 
