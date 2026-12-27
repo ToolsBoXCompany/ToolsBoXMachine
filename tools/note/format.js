@@ -3,23 +3,16 @@ import { EditorSelection, syntaxTree } from "./codemirror.js";
 const INLINE = {
   bold: { node: "StrongEmphasis", mark: "EmphasisMark", token: "**" },
   italic: { node: "Emphasis", mark: "EmphasisMark", token: "*" },
-  strike: { node: "Strikethrough", mark: "StrikethroughMark", token: "~~" },
-  highlight: { node: "Highlight", mark: "HighlightMark", token: "==" },
-  code: { node: "InlineCode", mark: "CodeMark", token: "`" },
 };
 
 const LINE_PREFIX = {
-  h1: () => "# ",
-  h2: () => "## ",
-  h3: () => "### ",
-  bullet: () => "- ",
-  number: (index) => `${index + 1}. `,
-  task: () => "- [ ] ",
+  h1: "# ",
+  bullet: "- ",
+  task: "- [ ] ",
 };
 
 // Quote markers, indentation, then the block marker (heading, task, bullet or number).
 const BLOCK_PREFIX = /^((?:[ \t]*>[ \t]?)*)([ \t]*)((?:#{1,6}|[-*+][ \t]+\[[ xX]\]|[-*+]|\d+[.)])(?:[ \t]+|$))?/;
-const QUOTE = /^[ \t]*>[ \t]?/;
 const URL_ONLY = /^https?:\/\/\S+$/;
 
 function markerKind(marker = "") {
@@ -175,95 +168,27 @@ function toggleLink(view) {
   view.dispatch({ changes: { from, to, insert }, selection, userEvent: "input.format" });
 }
 
-function toggleQuote(view) {
-  const lines = selectedLines(view.state);
-  const quoted = targetLines(view.state).every((line) => QUOTE.test(line.text));
-  dispatch(
-    view,
-    lines.map((line) => {
-      if (!quoted) return { from: line.from, insert: "> " };
-      const match = QUOTE.exec(line.text);
-      return { from: line.from, to: line.from + (match ? match[0].length : 0) };
-    })
-  );
-}
-
 function hasLineFormat(state, kind) {
   return targetLines(state).every((line) => markerKind(BLOCK_PREFIX.exec(line.text)[3]) === kind);
 }
 
 function toggleLineFormat(view, kind) {
   const active = hasLineFormat(view.state, kind);
-  const changes = targetLines(view.state).map((line, index) => {
+  const changes = targetLines(view.state).map((line) => {
     const [, quote, indent, marker = ""] = BLOCK_PREFIX.exec(line.text);
     const from = line.from + quote.length;
     // An indented heading would turn into a code block.
     const keptIndent = !active && kind.startsWith("h") ? "" : indent;
-    const insert = keptIndent + (active ? "" : LINE_PREFIX[kind](index));
+    const insert = keptIndent + (active ? "" : LINE_PREFIX[kind]);
     return { from, to: from + indent.length + marker.length, insert };
   });
   dispatch(view, changes);
-}
-
-function toggleCodeBlock(view) {
-  const { state } = view;
-  const { from, to } = state.selection.main;
-
-  const block = findEnclosing(state, "FencedCode", from, to);
-  if (block) {
-    const fences = block.getChildren("CodeMark").map((mark) => state.doc.lineAt(mark.from));
-    dispatch(
-      view,
-      fences.map((line) =>
-        line.number < state.doc.lines
-          ? { from: line.from, to: line.to + 1 }
-          : { from: Math.max(0, line.from - 1), to: line.to }
-      )
-    );
-    return;
-  }
-
-  const lines = selectedLines(state);
-  const start = lines[0].from;
-  const end = lines[lines.length - 1].to;
-  dispatch(
-    view,
-    [
-      { from: start, insert: "```\n" },
-      { from: end, insert: "\n```" },
-    ],
-    start === end ? () => EditorSelection.cursor(start + 4) : undefined
-  );
-}
-
-// Inserts a standalone block, keeping the blank lines it needs around it.
-function insertBlock(view, block, selectFrom, selectLength) {
-  const { doc } = view.state;
-  const line = doc.lineAt(view.state.selection.main.to);
-  const blank = !line.text.trim();
-  const filled = (n) => n >= 1 && n <= doc.lines && doc.line(n).text.trim() !== "";
-
-  const prefix = !blank ? "\n\n" : filled(line.number - 1) ? "\n" : "";
-  const suffix = filled(line.number + 1) ? "\n" : "";
-  const from = blank ? line.from : line.to;
-  const anchor = from + prefix.length + selectFrom;
-
-  view.dispatch({
-    changes: { from, to: line.to, insert: prefix + block + suffix },
-    selection: { anchor, head: anchor + selectLength },
-    scrollIntoView: true,
-    userEvent: "input.format",
-  });
 }
 
 export function applyFormat(view, action) {
   if (INLINE[action]) toggleInline(view, INLINE[action]);
   else if (LINE_PREFIX[action]) toggleLineFormat(view, action);
   else if (action === "link") toggleLink(view);
-  else if (action === "quote") toggleQuote(view);
-  else if (action === "codeblock") toggleCodeBlock(view);
-  else if (action === "table") insertBlock(view, "| Column 1 | Column 2 |\n| --- | --- |\n|  |  |", 2, 8);
-  else if (action === "divider") insertBlock(view, "---\n", 4, 0);
 }
 
 export function isFormatActive(view, action) {
@@ -273,7 +198,5 @@ export function isFormatActive(view, action) {
   if (INLINE[action]) return !!findEnclosing(state, INLINE[action].node, from, to);
   if (LINE_PREFIX[action]) return hasLineFormat(state, action);
   if (action === "link") return !!findEnclosing(state, "Link", from, to);
-  if (action === "codeblock") return !!findEnclosing(state, "FencedCode", from, to);
-  if (action === "quote") return targetLines(state).every((line) => QUOTE.test(line.text));
   return false;
 }
