@@ -350,6 +350,37 @@
         cursor: text;
       }
 
+      .cm-md-table-preview-cell {
+        padding: 0 !important;
+        background: rgba(59, 130, 246, 0.08);
+        border-color: #60a5fa !important;
+        text-align: center;
+        vertical-align: middle;
+        cursor: pointer;
+      }
+
+      .cm-md-table-preview-cell:hover {
+        background: rgba(59, 130, 246, 0.18);
+      }
+
+      .cm-md-table-add {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 1.9rem;
+        padding: 0.25rem 0;
+        border: 0;
+        background: transparent;
+        color: #93c5fd;
+        font: 700 1.1rem/1 system-ui, sans-serif;
+        cursor: pointer;
+      }
+
+      .cm-md-table-preview-cell:hover .cm-md-table-add {
+        color: white;
+      }
+
       .cm-md-table {
         border-collapse: collapse;
       }
@@ -1859,10 +1890,10 @@
         </div>
       </div>
       <div class="context-menu-item" role="menuitem" data-table="row-below" data-when="table">
-        Insert row below
+        Insert row at end
       </div>
       <div class="context-menu-item" role="menuitem" data-table="column-right" data-when="table">
-        Insert column right
+        Insert column at end
       </div>
       <div class="context-menu-item" role="menuitem" data-table="delete-row" data-when="table">
         Delete row

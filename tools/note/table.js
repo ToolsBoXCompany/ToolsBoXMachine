@@ -122,9 +122,21 @@ function caretAt(cell, edge) {
   return range.toString() === "";
 }
 
-const cellsOf = (wrapper) => [...wrapper.querySelectorAll("th, td")];
-const cellAt = (wrapper, row, column) => wrapper.querySelector("table").rows[row]?.cells[column];
-const position = (cell) => ({ row: cell.parentElement.rowIndex, column: cell.cellIndex });
+const isPreviewCell = (cell) => cell.classList.contains("cm-md-table-preview-cell");
+const isPreviewRow = (row) => row.classList.contains("cm-md-table-preview-row");
+const dataRowsOf = (table) => [...table.rows].filter((row) => !isPreviewRow(row));
+const dataCellsOf = (row) => [...row.cells].filter((cell) => !isPreviewCell(cell));
+const cellsOf = (wrapper) => dataRowsOf(wrapper.querySelector("table")).flatMap(dataCellsOf);
+const cellAt = (wrapper, row, column) => dataCellsOf(dataRowsOf(wrapper.querySelector("table"))[row] || { cells: [] })[column];
+const position = (cell) => {
+  const rows = dataRowsOf(cell.closest("table"));
+  const row = rows.indexOf(cell.parentElement);
+  let column = 0;
+  for (let c = cell.parentElement.cells[0]; c && c !== cell; c = c.nextElementSibling) {
+    if (!isPreviewCell(c)) column++;
+  }
+  return { row, column };
+};
 
 function showCell(wrapper, cell) {
   const { row, column } = position(cell);
@@ -160,6 +172,7 @@ function createCell(tag) {
 
 // Updates the existing DOM so the focused cell keeps its focus and caret.
 function patch(wrapper) {
+  wrapper.cmHidePreview?.();
   const { rows, delimiters } = wrapper.cmTable;
   const table = wrapper.querySelector("table");
   while (table.rows.length > rows.length) table.deleteRow(-1);
@@ -184,7 +197,8 @@ export function focusTableCell(view, from, row, column, selectAll = false) {
     (el) => view.posAtDOM(el) === from
   );
   if (!wrapper) return false;
-  const last = wrapper.querySelector("table").rows.length - 1;
+  wrapper.cmHidePreview?.();
+  const last = dataRowsOf(wrapper.querySelector("table")).length - 1;
   const cell = cellAt(wrapper, row < 0 ? last : row, column);
   if (!cell) return false;
   cell.focus();
@@ -193,6 +207,7 @@ export function focusTableCell(view, from, row, column, selectAll = false) {
 }
 
 function editTable(view, wrapper, mutate) {
+  wrapper.cmHidePreview?.();
   const { source, rows, delimiters } = wrapper.cmTable;
   const nextRows = rows.map((row) => row.map((cell) => cell.text));
   const nextDelimiters = [...delimiters];
@@ -211,6 +226,7 @@ function editTable(view, wrapper, mutate) {
 
 // Moves the cursor to the line before or after the table, creating it if needed.
 function leaveTable(view, wrapper, after) {
+  wrapper.cmHidePreview?.();
   const from = view.posAtDOM(wrapper);
   const to = from + wrapper.cmTable.source.length;
   const needsLine = after ? to === view.state.doc.length : from === 0;
@@ -223,6 +239,7 @@ function leaveTable(view, wrapper, after) {
 }
 
 function deleteTable(view, wrapper) {
+  wrapper.cmHidePreview?.();
   const from = view.posAtDOM(wrapper);
   const to = Math.min(view.state.doc.length, from + wrapper.cmTable.source.length + 1);
   view.focus();
@@ -232,6 +249,7 @@ function deleteTable(view, wrapper) {
 export function runTableAction(view, cell, action) {
   const wrapper = cell.closest(".cm-md-table-wrap");
   if (!wrapper?.isConnected) return;
+  wrapper.cmHidePreview?.();
   const from = view.posAtDOM(wrapper);
   let { row, column } = position(cell);
   const { length } = wrapper.cmTable.rows;
@@ -243,11 +261,13 @@ export function runTableAction(view, cell, action) {
   }
 
   editTable(view, wrapper, (rows, delimiters) => {
-    if (action === "row-below") rows.splice(++row, 0, Array(width).fill(""));
-    else if (action === "column-right") {
-      column++;
-      rows.forEach((cells) => cells.splice(column, 0, ""));
-      delimiters.splice(column, 0, "---");
+    if (action === "row-below") {
+      rows.push(Array(width).fill(""));
+      row = rows.length - 1;
+    } else if (action === "column-right") {
+      rows.forEach((cells) => cells.push(""));
+      delimiters.push("---");
+      column = delimiters.length - 1;
     } else if (action === "delete-row") {
       rows.splice(row, 1);
       row = Math.min(row, rows.length - 1);
@@ -360,11 +380,156 @@ export class TableWidget extends WidgetType {
     wrapper.cmTable = this;
     patch(wrapper);
 
-    const cellFrom = (e) => e.target.closest?.("th, td");
+    const cellFrom = (e) => {
+      const cell = e.target.closest?.("th, td");
+      return cell && !isPreviewCell(cell) ? cell : null;
+    };
+
+    let preview = null;
+    const hidePreview = () => {
+      if (!preview) return;
+      preview.el.remove();
+      preview = null;
+    };
+    wrapper.cmHidePreview = hidePreview;
+
+    const previewButton = (label, kind) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "cm-md-table-add";
+      button.tabIndex = -1;
+      button.textContent = "+";
+      button.title = label;
+      button.setAttribute("aria-label", label);
+      button.addEventListener("mousedown", (e) => e.preventDefault());
+      return button;
+    };
+    const setupPreviewCell = (cell, label, kind) => {
+      cell.className = "cm-md-table-preview-cell";
+      cell.append(previewButton(label, kind));
+      cell.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      });
+      cell.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      });
+      cell.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const target = preview?.cell;
+        if (!target) return;
+        hidePreview();
+        runTableAction(view, target, kind === "row" ? "row-below" : "column-right");
+      });
+    };
+
+    const showRowPreview = (cell) => {
+      const row = cell.parentElement;
+      const tr = document.createElement("tr");
+      tr.className = "cm-md-table-preview-row";
+      tr.style.height = `${row.getBoundingClientRect().height}px`;
+      const td = document.createElement("td");
+      td.colSpan = wrapper.cmTable.delimiters.length;
+      setupPreviewCell(td, "Insert row at end", "row");
+      tr.append(td);
+      row.after(tr);
+      preview = { kind: "row", cell, el: tr };
+    };
+
+    const showColPreview = (cell) => {
+      const rows = dataRowsOf(table);
+      const header = rows[0];
+      const column = position(cell).column;
+      const anchor = dataCellsOf(header)[column] || header.lastElementChild;
+      const td = document.createElement("td");
+      td.rowSpan = Math.max(1, rows.length);
+      td.style.width = `${cell.getBoundingClientRect().width}px`;
+      setupPreviewCell(td, "Insert column at end", "column");
+      anchor.after(td);
+      preview = { kind: "col", cell, el: td, column };
+    };
+
+    const EDGE = 14;
+    wrapper.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      if (e.target.closest?.(".cm-md-table-preview-cell")) return;
+      const rows = dataRowsOf(table);
+      const lastRow = rows[rows.length - 1];
+      const lastColumn = wrapper.cmTable.delimiters.length - 1;
+      const tableRect = table.getBoundingClientRect();
+      const cell = cellFrom(e);
+
+      let showRow = false;
+      let showCol = false;
+      let anchor = cell;
+      if (cell) {
+        const { row, column } = position(cell);
+        const rect = cell.getBoundingClientRect();
+        const toRight = rect.right - e.clientX;
+        const toBottom = rect.bottom - e.clientY;
+        const nearRight = column === lastColumn && toRight >= 0 && toRight <= EDGE;
+        const nearBottom = row === rows.length - 1 && toBottom >= 0 && toBottom <= EDGE;
+        if (!nearRight && !nearBottom) {
+          hidePreview();
+          return;
+        }
+        const isRow = nearBottom && (!nearRight || toBottom <= toRight);
+        showRow = isRow;
+        showCol = !isRow;
+      } else if (e.target === wrapper) {
+        const nearRight =
+          e.clientY >= tableRect.top && e.clientY <= tableRect.bottom &&
+          e.clientX >= tableRect.right && e.clientX <= tableRect.right + EDGE;
+        const nearBottom =
+          e.clientX >= tableRect.left && e.clientX <= tableRect.right &&
+          e.clientY >= tableRect.bottom && e.clientY <= tableRect.bottom + EDGE;
+        if (!nearRight && !nearBottom) {
+          hidePreview();
+          return;
+        }
+        const isRow = nearBottom && (!nearRight || e.clientY - tableRect.bottom <= e.clientX - tableRect.right);
+        showRow = isRow;
+        showCol = !isRow;
+        anchor = isRow ? dataCellsOf(lastRow).at(-1) : dataCellsOf(rows[0]).at(-1);
+      } else {
+        hidePreview();
+        return;
+      }
+
+      if (showRow) {
+        if (preview?.kind === "row" && preview.cell.parentElement === lastRow) {
+          preview.cell = anchor;
+          return;
+        }
+        hidePreview();
+        showRowPreview(anchor);
+      } else if (showCol) {
+        if (preview?.kind === "col" && preview.column === lastColumn) {
+          preview.cell = anchor;
+          return;
+        }
+        hidePreview();
+        showColPreview(anchor);
+      }
+    });
+    wrapper.addEventListener("pointerleave", hidePreview);
+    wrapper.addEventListener("scroll", hidePreview, { passive: true });
 
     wrapper.addEventListener("mousedown", (e) => {
+      if (e.target.closest?.(".cm-md-table-preview-cell")) return;
+      hidePreview();
       const cell = cellFrom(e);
-      if (!cell || e.button === 1) return;
+      if (!cell) {
+        const rect = table.getBoundingClientRect();
+        if (e.button === 0 && e.clientY > rect.bottom) {
+          e.preventDefault();
+          leaveTable(view, wrapper, true);
+        }
+        return;
+      }
+      if (e.button === 1) return;
       const link = e.button === 0 && cell !== document.activeElement && e.target.closest("[data-href]");
       if (link) {
         e.preventDefault();
@@ -380,26 +545,32 @@ export class TableWidget extends WidgetType {
       }
     });
     wrapper.addEventListener("focusin", (e) => {
+      hidePreview();
       const cell = cellFrom(e);
+      if (!cell) return;
       const { row, column } = position(cell);
       const source = unescapeCell(wrapper.cmTable.rows[row][column].text);
       if (cell.textContent !== source) cell.textContent = source;
     });
     wrapper.addEventListener("focusout", (e) => {
       const cell = cellFrom(e);
+      if (!cell) return;
       // Deferred: the cell is still the active element while it loses focus.
       queueMicrotask(() => {
         if (cell.isConnected && cell !== document.activeElement) showCell(wrapper, cell);
       });
     });
     wrapper.addEventListener("input", (e) => {
+      hidePreview();
       const cell = cellFrom(e);
+      if (!cell) return;
       const { row, column } = position(cell);
       editTable(view, wrapper, (rows) => {
         rows[row][column] = escapeCell(cell.textContent);
       });
     });
     wrapper.addEventListener("keydown", (e) => {
+      hidePreview();
       const cell = cellFrom(e);
       if (!cell) return;
       // The cell owns its keyboard handling; CodeMirror must not see these keys.
@@ -408,6 +579,7 @@ export class TableWidget extends WidgetType {
     });
     wrapper.addEventListener("paste", (e) => {
       e.preventDefault();
+      hidePreview();
       const text = e.clipboardData.getData("text/plain").replace(/\s*\n\s*/g, " ");
       document.execCommand("insertText", false, text);
     });

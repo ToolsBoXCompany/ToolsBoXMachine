@@ -204,7 +204,9 @@ function showEditorMenu(e) {
   e.preventDefault();
   e.stopPropagation();
   hideContextMenu();
-  menuCell = liveEditor ? e.target.closest(".cm-md-table th, .cm-md-table td") : null;
+  menuCell = liveEditor
+    ? e.target.closest(".cm-md-table th:not(.cm-md-table-preview-cell), .cm-md-table td:not(.cm-md-table-preview-cell)")
+    : null;
   if (menuCell) menuCell.focus();
   else focusContent();
 
