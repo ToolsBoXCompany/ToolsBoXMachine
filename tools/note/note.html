@@ -400,6 +400,11 @@
         min-width: 3rem;
       }
 
+      .cm-md-table th:empty::before,
+      .cm-md-table td:empty::before {
+        content: "\200B";
+      }
+
       .cm-md-table th {
         background: rgba(15, 23, 42, 0.8);
         color: white;
