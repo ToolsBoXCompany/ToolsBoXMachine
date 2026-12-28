@@ -21,7 +21,7 @@
         "There are {remaining} until New Year, on {day} at 00:00 in your timezone.",
       faqElapsed: "New Year started {remaining} ago, on {date} at 00:00.",
       staticCountdown:
-        "New Year {year} is on {date}. There are currently {remaining} left until New Year in your timezone.",
+        "New Year {year} is on {date} — {remaining} left in your timezone.",
       staticElapsed:
         "Happy New Year! New Year {year} started {remaining} ago, on {date}.",
       andWord: "and",
@@ -50,7 +50,7 @@
       faqElapsed:
         "Le Nouvel An a commencé il y a {remaining}, le {date} à 00:00.",
       staticCountdown:
-        "Le Nouvel An {year} tombe le {date}. Il reste actuellement {remaining} avant le Nouvel An dans votre fuseau horaire.",
+        "Nouvel An {year} : {date} — encore {remaining} dans votre fuseau horaire.",
       staticElapsed:
         "Bonne année ! Le Nouvel An {year} a commencé il y a {remaining}, le {date}.",
       andWord: "et",
@@ -79,7 +79,7 @@
       faqElapsed:
         "El Año Nuevo comenzó hace {remaining}, el {date} a las 00:00.",
       staticCountdown:
-        "El Año Nuevo {year} es el {date}. Actualmente quedan {remaining} para Año Nuevo en tu zona horaria.",
+        "Año Nuevo {year}: {date} — aún {remaining} en tu zona horaria.",
       staticElapsed:
         "¡Feliz Año Nuevo! El Año Nuevo {year} comenzó hace {remaining}, el {date}.",
       andWord: "y",
@@ -108,7 +108,7 @@
       faqElapsed:
         "O Ano Novo começou há {remaining}, em {date} às 00:00.",
       staticCountdown:
-        "O Ano Novo de {year} é em {date}. Atualmente faltam {remaining} para o Ano Novo no seu fuso horário.",
+        "Ano Novo {year}: {date} — ainda {remaining} no seu fuso horário.",
       staticElapsed:
         "Feliz Ano Novo! O Ano Novo de {year} começou há {remaining}, em {date}.",
       andWord: "e",
@@ -137,7 +137,7 @@
       faqElapsed:
         "Yeni Yıl {remaining} önce, {date} tarihinde 00:00'da başladı.",
       staticCountdown:
-        "{year} Yeni Yılı {date} tarihinde. Saat diliminizde Yeni Yıla şu anda {remaining} kaldı.",
+        "{year} Yeni Yılı: {date} — saat diliminizde {remaining} kaldı.",
       staticElapsed:
         "Mutlu Yıllar! {year} Yeni Yılı {remaining} önce, {date} tarihinde başladı.",
       andWord: "ve",
@@ -166,7 +166,7 @@
       faqElapsed:
         "Tahun Baru dimulai {remaining} yang lalu, pada {date} pukul 00:00.",
       staticCountdown:
-        "Tahun Baru {year} jatuh pada {date}. Saat ini tersisa {remaining} menuju Tahun Baru di zona waktu Anda.",
+        "Tahun Baru {year}: {date} — tersisa {remaining} di zona waktu Anda.",
       staticElapsed:
         "Selamat Tahun Baru! Tahun Baru {year} dimulai {remaining} yang lalu, pada {date}.",
       andWord: "dan",
@@ -195,7 +195,7 @@
       faqElapsed:
         "Новый год начался {remaining} назад, {date} в 00:00.",
       staticCountdown:
-        "Новый год {year} — это {date}. Сейчас до Нового года осталось {remaining} по вашему часовому поясу.",
+        "Новый год {year}: {date} — осталось {remaining} в вашем часовом поясе.",
       staticElapsed:
         "С Новым годом! Новый год {year} начался {remaining} назад, {date}.",
       andWord: "и",
@@ -228,7 +228,7 @@
         "距离新年还有 {remaining}，新年在您所在时区的 {day} 00:00 开始。",
       faqElapsed: "新年已经开始 {remaining}，开始于 {date} 00:00。",
       staticCountdown:
-        "{year} 年新年是 {date}。您所在时区距离新年目前还有 {remaining}。",
+        "{year} 年新年是 {date}，您所在时区距新年还有 {remaining}。",
       staticElapsed:
         "新年快乐！{year} 年新年已经开始 {remaining}，开始于 {date}。",
       andWord: "",
