@@ -23,13 +23,14 @@ export function openLink(href) {
   window.open(href, "_blank", "noopener,noreferrer");
 }
 
-function renderInline(node, doc, parent) {
-  let pos = node.from;
-  const addText = (to) => {
-    if (to > pos) parent.append(doc.sliceString(pos, to));
+function renderInline(node, doc, parent, from = node.from, to = node.to) {
+  let pos = from;
+  const addText = (end) => {
+    if (end > pos) parent.append(doc.sliceString(pos, end));
   };
 
   for (let child = node.firstChild; child; child = child.nextSibling) {
+    if (child.to <= from || child.from >= to) continue;
     addText(child.from);
     pos = child.to;
     const style = INLINE_STYLES[child.name];
@@ -42,11 +43,15 @@ function renderInline(node, doc, parent) {
     } else if (child.name === "Link" && child.getChild("URL")) {
       const [open, close] = child.getChildren("LinkMark");
       const url = child.getChild("URL");
+      if (!open || !close || close.from <= open.to) {
+        parent.append(doc.sliceString(child.from, child.to));
+        continue;
+      }
       const href = safeHref(doc.sliceString(url.from, url.to));
       const link = document.createElement("span");
       link.className = "cm-md-link";
       if (href) link.dataset.href = href;
-      link.textContent = doc.sliceString(open.to, close.from);
+      renderInline(child, doc, link, open.to, close.from);
       parent.append(link);
     } else if (child.name === "Escape") {
       parent.append(doc.sliceString(child.from + 1, child.to));
@@ -54,7 +59,250 @@ function renderInline(node, doc, parent) {
       parent.append(doc.sliceString(child.from, child.to));
     }
   }
-  addText(node.to);
+  addText(to);
+}
+
+const HIDDEN_MARK = "cm-md-cell-mark-hidden";
+
+function makeConstruct(meta, from, to) {
+  const base = meta.base || 0;
+  const construct = { from: from - base, to: to - base, marks: [], links: [] };
+  meta.constructs.push(construct);
+  return construct;
+}
+
+function addMark(doc, parent, from, to, construct) {
+  if (to <= from) return;
+  const mark = document.createElement("span");
+  mark.className = `cm-md-mark ${HIDDEN_MARK}`;
+  mark.textContent = doc.sliceString(from, to);
+  construct.marks.push(mark);
+  parent.append(mark);
+}
+
+// Renders a node range with every source character in the DOM, so the cell's
+// textContent stays the exact Markdown source while delimiter spans can be hidden.
+function renderFocusedRange(node, doc, from, to, parent, meta) {
+  let pos = from;
+  for (let child = node.firstChild; child; child = child.nextSibling) {
+    if (child.to <= from || child.from >= to) continue;
+    const start = Math.max(child.from, from);
+    const end = Math.min(child.to, to);
+    if (start > pos) parent.append(doc.sliceString(pos, start));
+    if (child.from < from || child.to > to) parent.append(doc.sliceString(start, end));
+    else renderFocusedChild(child, doc, parent, meta);
+    pos = end;
+  }
+  if (to > pos) parent.append(doc.sliceString(pos, to));
+}
+
+function renderFocusedLink(node, doc, parent, meta) {
+  const url = node.getChild("URL");
+  const [open, close] = node.getChildren("LinkMark");
+  if (!url || !open || !close || close.from <= open.to) {
+    parent.append(doc.sliceString(node.from, node.to));
+    return;
+  }
+  const construct = makeConstruct(meta, node.from, node.to);
+  if (open.from > node.from) parent.append(doc.sliceString(node.from, open.from));
+  addMark(doc, parent, open.from, open.to, construct);
+
+  const href = safeHref(doc.sliceString(url.from, url.to));
+  const link = document.createElement("span");
+  link.className = "cm-md-link";
+  if (href) {
+    link.dataset.href = href;
+    construct.links.push({ el: link, href });
+  }
+  renderFocusedRange(node, doc, open.to, close.from, link, meta);
+  parent.append(link);
+
+  addMark(doc, parent, close.from, node.to, construct);
+}
+
+function renderFocusedAutolink(node, doc, parent, meta) {
+  const url = node.getChild("URL");
+  if (!url) {
+    parent.append(doc.sliceString(node.from, node.to));
+    return;
+  }
+  const construct = makeConstruct(meta, node.from, node.to);
+  const href = safeHref(doc.sliceString(url.from, url.to));
+  let pos = node.from;
+  for (let child = node.firstChild; child; child = child.nextSibling) {
+    if (child.from > pos) parent.append(doc.sliceString(pos, child.from));
+    if (child.name === "LinkMark") {
+      addMark(doc, parent, child.from, child.to, construct);
+    } else if (child.name === "URL") {
+      const link = document.createElement("span");
+      link.className = "cm-md-link";
+      link.textContent = doc.sliceString(child.from, child.to);
+      if (href) {
+        link.dataset.href = href;
+        construct.links.push({ el: link, href });
+      }
+      parent.append(link);
+    } else {
+      parent.append(doc.sliceString(child.from, child.to));
+    }
+    pos = child.to;
+  }
+  if (node.to > pos) parent.append(doc.sliceString(pos, node.to));
+}
+
+function renderFocusedChild(node, doc, parent, meta) {
+  const style = INLINE_STYLES[node.name];
+  if (style) {
+    const el = document.createElement(style.tag);
+    el.className = style.className;
+    const construct = makeConstruct(meta, node.from, node.to);
+    const marks = Array.isArray(style.marks) ? style.marks : [style.marks];
+    let pos = node.from;
+    for (let child = node.firstChild; child; child = child.nextSibling) {
+      if (child.from > pos) el.append(doc.sliceString(pos, child.from));
+      if (marks.includes(child.name)) addMark(doc, el, child.from, child.to, construct);
+      else renderFocusedChild(child, doc, el, meta);
+      pos = child.to;
+    }
+    if (node.to > pos) el.append(doc.sliceString(pos, node.to));
+    parent.append(el);
+    return;
+  }
+
+  if (node.name === "Link") {
+    renderFocusedLink(node, doc, parent, meta);
+    return;
+  }
+
+  if (node.name === "Autolink") {
+    renderFocusedAutolink(node, doc, parent, meta);
+    return;
+  }
+
+  if (node.name === "URL") {
+    const href = safeHref(doc.sliceString(node.from, node.to));
+    if (href) {
+      const construct = makeConstruct(meta, node.from, node.to);
+      const link = document.createElement("span");
+      link.className = "cm-md-link";
+      link.textContent = doc.sliceString(node.from, node.to);
+      link.dataset.href = href;
+      construct.links.push({ el: link, href });
+      parent.append(link);
+      return;
+    }
+  }
+
+  if (node.name === "Escape") {
+    const construct = makeConstruct(meta, node.from, node.to);
+    addMark(doc, parent, node.from, Math.min(node.to, node.from + 1), construct);
+    if (node.to > node.from + 1) parent.append(doc.sliceString(node.from + 1, node.to));
+    return;
+  }
+
+  parent.append(doc.sliceString(node.from, node.to));
+}
+
+function renderFocusedCell(wrapper, cell, node) {
+  cell.textContent = "";
+  const meta = { base: node ? node.from : 0, constructs: [] };
+  if (node) renderFocusedRange(node, wrapper.cmTable.doc, node.from, node.to, cell, meta);
+  cell.cmCellMeta = meta;
+}
+
+function revealFocusedCell(cell, start, end) {
+  const meta = cell.cmCellMeta;
+  if (!meta) return;
+  for (const construct of meta.constructs) {
+    const revealed = start !== null && start <= construct.to && end >= construct.from;
+    construct.marks.forEach((mark) => mark.classList.toggle(HIDDEN_MARK, !revealed));
+    construct.links.forEach(({ el, href }) => {
+      if (revealed) delete el.dataset.href;
+      else el.dataset.href = href;
+    });
+  }
+}
+
+function pointOffset(cell, node, offset) {
+  const range = document.createRange();
+  range.selectNodeContents(cell);
+  try {
+    range.setEnd(node, offset);
+  } catch {
+    return null;
+  }
+  return range.toString().length;
+}
+
+function cellSelectionOffsets(cell) {
+  const selection = window.getSelection();
+  if (!selection?.rangeCount) return null;
+  const range = selection.getRangeAt(0);
+  if (!range.intersectsNode(cell)) return null;
+  const length = cell.textContent.length;
+  const bounds = document.createRange();
+  bounds.selectNodeContents(cell);
+
+  const startSide = bounds.comparePoint(range.startContainer, range.startOffset);
+  const endSide = bounds.comparePoint(range.endContainer, range.endOffset);
+  let start = startSide < 0 ? 0 : startSide > 0 ? length : pointOffset(cell, range.startContainer, range.startOffset);
+  let end = endSide < 0 ? 0 : endSide > 0 ? length : pointOffset(cell, range.endContainer, range.endOffset);
+  if (start === null) start = 0;
+  if (end === null) end = length;
+  if (start > end) [start, end] = [end, start];
+  return { start, end };
+}
+
+function collectTextPoints(node, base, depth, hidden, points) {
+  let pos = base;
+  for (let i = 0; i < node.childNodes.length; i++) {
+    const child = node.childNodes[i];
+    if (child.nodeType === Node.TEXT_NODE) {
+      const length = child.data.length;
+      for (let j = 0; j <= length; j++) {
+        points.push({ offset: pos + j, node: child, at: j, depth: depth + 1, hidden });
+      }
+      pos += length;
+    } else if (child.nodeType === Node.ELEMENT_NODE) {
+      points.push({ offset: pos, node, at: i, depth, hidden });
+      const childHidden = hidden || child.classList.contains(HIDDEN_MARK);
+      pos = collectTextPoints(child, pos, depth + 1, childHidden, points);
+      points.push({ offset: pos, node, at: i + 1, depth, hidden });
+    }
+  }
+  return pos;
+}
+
+// Finds a DOM point for a source offset, preferring outer element boundaries
+// over points inside delimiter spans so typing does not land in hidden text.
+function locateOffset(cell, offset) {
+  const points = [];
+  collectTextPoints(cell, 0, 0, false, points);
+  const matches = points.filter((point) => point.offset === offset);
+  if (!matches.length) return { node: cell, offset: cell.childNodes.length };
+  const visible = matches.filter((point) => !point.hidden);
+  const candidates = visible.length ? visible : matches;
+  candidates.sort((a, b) => a.depth - b.depth);
+  const point = candidates[0];
+  return { node: point.node, offset: point.at };
+}
+
+function restoreCellSelection(cell, start, end) {
+  const length = cell.textContent.length;
+  const from = Math.max(0, Math.min(length, start));
+  const to = Math.max(from, Math.min(length, end));
+  const startPoint = locateOffset(cell, from);
+  const endPoint = locateOffset(cell, to);
+  const range = document.createRange();
+  range.setStart(startPoint.node, startPoint.offset);
+  range.setEnd(endPoint.node, endPoint.offset);
+  select(range);
+}
+
+function updateCellSelection(cell) {
+  if (!cell?.cmCellMeta) return;
+  const offsets = cellSelectionOffsets(cell);
+  if (offsets) revealFocusedCell(cell, offsets.start, offsets.end);
 }
 
 function rowCells(row) {
@@ -79,8 +327,68 @@ function alignment(delimiter) {
   return delimiter.endsWith(":") ? "right" : "left";
 }
 
-const unescapeCell = (text) => text.replace(/\\\|/g, "|");
-const escapeCell = (text) => text.replace(/\s*\n\s*/g, " ").trim().replace(/\\?\|/g, "\\|");
+// Escapes table cell input and keeps a boundary map for caret restoration.
+function escapeCellMapped(text) {
+  let out = "";
+  const newlineMap = new Array(text.length + 1);
+  newlineMap[0] = 0;
+  let last = 0;
+  const newlines = /\s*\n\s*/g;
+  let match;
+  while ((match = newlines.exec(text))) {
+    for (let i = last; i < match.index; i++) {
+      out += text[i];
+      newlineMap[i + 1] = out.length;
+    }
+    const outStart = out.length;
+    out += " ";
+    const end = match.index + match[0].length;
+    for (let i = match.index + 1; i <= end; i++) newlineMap[i] = i === end ? out.length : outStart;
+    last = end;
+  }
+  for (let i = last; i < text.length; i++) {
+    out += text[i];
+    newlineMap[i + 1] = out.length;
+  }
+
+  const lead = out.length - out.trimStart().length;
+  const trimmedEnd = out.trimEnd().length;
+  const trimmed = out.slice(lead, trimmedEnd);
+  const trimMap = new Array(out.length + 1);
+  for (let i = 0; i <= out.length; i++) {
+    if (i <= lead) trimMap[i] = 0;
+    else if (i >= trimmedEnd) trimMap[i] = trimmed.length;
+    else trimMap[i] = i - lead;
+  }
+
+  let escaped = "";
+  const pipeMap = new Array(trimmed.length + 1);
+  pipeMap[0] = 0;
+  last = 0;
+  const pipes = /\\?\|/g;
+  while ((match = pipes.exec(trimmed))) {
+    for (let i = last; i < match.index; i++) {
+      escaped += trimmed[i];
+      pipeMap[i + 1] = escaped.length;
+    }
+    if (match[0].length === 1) {
+      escaped += "\\|";
+      pipeMap[match.index + 1] = escaped.length;
+    } else {
+      escaped += "\\|";
+      pipeMap[match.index + 1] = escaped.length - 1;
+      pipeMap[match.index + 2] = escaped.length;
+    }
+    last = match.index + match[0].length;
+  }
+  for (let i = last; i < trimmed.length; i++) {
+    escaped += trimmed[i];
+    pipeMap[i + 1] = escaped.length;
+  }
+
+  const map = newlineMap.map((i) => pipeMap[trimMap[i]]);
+  return { text: escaped, map };
+}
 
 function serialize(rows, delimiters) {
   const line = (cells) => `| ${cells.join(" | ")} |`;
@@ -92,6 +400,10 @@ function select(range) {
   const selection = window.getSelection();
   selection.removeAllRanges();
   selection.addRange(range);
+  const node = range.startContainer;
+  const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+  const cell = element?.closest?.("th, td");
+  if (cell?.cmCellMeta) updateCellSelection(cell);
 }
 
 function caretTo(cell, edge = "end") {
@@ -138,17 +450,28 @@ const position = (cell) => {
   return { row, column };
 };
 
-function showCell(wrapper, cell) {
+function showCell(wrapper, cell, pending = null) {
   const { row, column } = position(cell);
   const { node, text } = wrapper.cmTable.rows[row][column];
   if (cell === document.activeElement) {
-    // Leave the cell being typed in alone, unless something else changed it (undo, menu).
-    if (cell.textContent.trim() !== unescapeCell(text)) {
-      cell.textContent = unescapeCell(text);
-      caretTo(cell);
+    if (pending) {
+      const start = Math.max(0, Math.min(text.length, pending.start));
+      const end = Math.max(start, Math.min(text.length, pending.end));
+      renderFocusedCell(wrapper, cell, node);
+      revealFocusedCell(cell, start, end);
+      restoreCellSelection(cell, start, end);
+      return;
     }
+    if (cell.cmCellMeta && cell.textContent === text) return;
+    const offsets = cellSelectionOffsets(cell);
+    const start = offsets ? Math.max(0, Math.min(text.length, offsets.start)) : text.length;
+    const end = offsets ? Math.max(start, Math.min(text.length, offsets.end)) : text.length;
+    renderFocusedCell(wrapper, cell, node);
+    revealFocusedCell(cell, start, end);
+    restoreCellSelection(cell, start, end);
     return;
   }
+  cell.cmCellMeta = null;
   cell.textContent = "";
   if (node) renderInline(node, wrapper.cmTable.doc, cell);
 }
@@ -173,6 +496,8 @@ function createCell(tag) {
 // Updates the existing DOM so the focused cell keeps its focus and caret.
 function patch(wrapper) {
   wrapper.cmHidePreview?.();
+  const pending = wrapper.cmPendingSelection;
+  wrapper.cmPendingSelection = null;
   const { rows, delimiters } = wrapper.cmTable;
   const table = wrapper.querySelector("table");
   while (table.rows.length > rows.length) table.deleteRow(-1);
@@ -187,7 +512,8 @@ function patch(wrapper) {
         tr.append(cell);
       }
       cell.style.textAlign = alignment(delimiters[column]);
-      showCell(wrapper, cell);
+      const selection = pending && pending.row === rowIndex && pending.column === column ? pending : null;
+      showCell(wrapper, cell, selection);
     });
   });
 }
@@ -206,7 +532,7 @@ export function focusTableCell(view, from, row, column, selectAll = false) {
   return true;
 }
 
-function editTable(view, wrapper, mutate) {
+function editTable(view, wrapper, mutate, selection = null) {
   wrapper.cmHidePreview?.();
   const { source, rows, delimiters } = wrapper.cmTable;
   const nextRows = rows.map((row) => row.map((cell) => cell.text));
@@ -214,14 +540,16 @@ function editTable(view, wrapper, mutate) {
   mutate(nextRows, nextDelimiters);
   const next = serialize(nextRows, nextDelimiters);
 
-  if (source === next) return;
+  if (source === next) return false;
 
+  if (selection) wrapper.cmPendingSelection = selection;
   // Replacing the whole table keeps consecutive keystrokes in one undo group.
   const from = view.posAtDOM(wrapper);
   view.dispatch({
     changes: { from, to: from + source.length, insert: next },
     userEvent: "input.type.table",
   });
+  return true;
 }
 
 // Moves the cursor to the line before or after the table, creating it if needed.
@@ -318,6 +646,9 @@ function handleKey(view, wrapper, cell, e) {
     else addRow(column);
   } else if (e.key === "Escape") {
     leaveTable(view, wrapper, true);
+  } else if ((e.key === "Home" || e.key === "End") && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) {
+    // Hidden delimiters would otherwise make native Home/End stop inside the first or last span.
+    caretTo(cell, e.key === "Home" ? "start" : "end");
   } else if (e.key === "ArrowUp" && !e.shiftKey) {
     if (row > 0) go(cellAt(wrapper, row - 1, column));
     else leaveTable(view, wrapper, false);
@@ -537,8 +868,8 @@ export class TableWidget extends WidgetType {
         return;
       }
       const { row, column } = position(cell);
-      // Formatted cells switch to their source on focus, so the caret is placed afterwards.
-      if (cell !== document.activeElement && cell.textContent !== unescapeCell(wrapper.cmTable.rows[row][column].text)) {
+      // Formatted cells switch to their editable source DOM on focus, so the caret is placed afterwards.
+      if (cell !== document.activeElement && cell.textContent !== wrapper.cmTable.rows[row][column].text) {
         e.preventDefault();
         cell.focus();
         caretToPoint(cell, e.clientX, e.clientY);
@@ -549,8 +880,9 @@ export class TableWidget extends WidgetType {
       const cell = cellFrom(e);
       if (!cell) return;
       const { row, column } = position(cell);
-      const source = unescapeCell(wrapper.cmTable.rows[row][column].text);
-      if (cell.textContent !== source) cell.textContent = source;
+      const { node, text } = wrapper.cmTable.rows[row][column];
+      if (cell.textContent !== text) renderFocusedCell(wrapper, cell, node);
+      else if (!cell.cmCellMeta) cell.cmCellMeta = { constructs: [] };
     });
     wrapper.addEventListener("focusout", (e) => {
       const cell = cellFrom(e);
@@ -560,14 +892,59 @@ export class TableWidget extends WidgetType {
         if (cell.isConnected && cell !== document.activeElement) showCell(wrapper, cell);
       });
     });
+    const commitCellInput = (cell) => {
+      const { row, column } = position(cell);
+      const domText = cell.textContent;
+      const offsets = cellSelectionOffsets(cell) || { start: domText.length, end: domText.length };
+      const { text, map } = escapeCellMapped(domText);
+      const mapOffset = (offset) => map[Math.max(0, Math.min(map.length - 1, offset))];
+      const selection = {
+        row,
+        column,
+        start: mapOffset(offsets.start),
+        end: mapOffset(offsets.end),
+      };
+      const changed = editTable(
+        view,
+        wrapper,
+        (rows) => {
+          rows[row][column] = text;
+        },
+        selection
+      );
+      if (changed || !cell.isConnected) return;
+      const current = wrapper.cmTable.rows[row]?.[column];
+      if (!current) return;
+      // Typing trailing spaces is trimmed in the table source; keep them in the
+      // DOM after the formatted content so the next character still separates words.
+      let trailing = "";
+      if (text === current.text && domText.startsWith(text)) {
+        const extra = domText.slice(text.length);
+        if (/^[ \t]+$/.test(extra)) trailing = extra;
+      }
+      renderFocusedCell(wrapper, cell, current.node);
+      if (trailing) {
+        cell.append(document.createTextNode(trailing));
+        const start = Math.max(0, Math.min(domText.length, offsets.start));
+        const end = Math.max(start, Math.min(domText.length, offsets.end));
+        revealFocusedCell(cell, start, end);
+        restoreCellSelection(cell, start, end);
+      } else {
+        const start = Math.max(0, Math.min(text.length, selection.start));
+        const end = Math.max(start, Math.min(text.length, selection.end));
+        revealFocusedCell(cell, start, end);
+        restoreCellSelection(cell, start, end);
+      }
+    };
     wrapper.addEventListener("input", (e) => {
       hidePreview();
       const cell = cellFrom(e);
-      if (!cell) return;
-      const { row, column } = position(cell);
-      editTable(view, wrapper, (rows) => {
-        rows[row][column] = escapeCell(cell.textContent);
-      });
+      if (!cell || e.isComposing) return;
+      commitCellInput(cell);
+    });
+    wrapper.addEventListener("compositionend", (e) => {
+      const cell = cellFrom(e);
+      if (cell) commitCellInput(cell);
     });
     wrapper.addEventListener("keydown", (e) => {
       hidePreview();
@@ -584,7 +961,22 @@ export class TableWidget extends WidgetType {
       document.execCommand("insertText", false, text);
     });
     wrapper.addEventListener("drop", (e) => e.preventDefault());
+
+    const onSelectionChange = () => {
+      if (!wrapper.isConnected) return;
+      const active = document.activeElement;
+      if (active && wrapper.contains(active) && active.matches?.("th, td") && !isPreviewCell(active)) {
+        updateCellSelection(active);
+      }
+    };
+    document.addEventListener("selectionchange", onSelectionChange);
+    wrapper.cmCleanup = () => document.removeEventListener("selectionchange", onSelectionChange);
     return wrapper;
+  }
+
+  destroy(wrapper) {
+    wrapper.cmHidePreview?.();
+    wrapper.cmCleanup?.();
   }
 
   ignoreEvent() {
