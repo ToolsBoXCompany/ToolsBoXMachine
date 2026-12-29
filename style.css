@@ -362,10 +362,12 @@ h1 {
   order: -1;
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1.5rem;
   min-height: 11rem;
-  padding: 2.25rem 2rem;
+  padding: 1.5rem 2rem 2rem;
   border: 1px solid rgba(251, 191, 36, 0.45);
   border-radius: 1.5rem;
   background:
@@ -381,14 +383,29 @@ h1 {
   overflow: hidden;
 }
 
+.ny-home-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.ny-home-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fde68a;
+}
+
 .ny-home-btn {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
   z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  margin-left: auto;
   padding: 0.75rem 1.25rem;
   border-radius: 999px;
   background: linear-gradient(135deg, #fcd34d, #f59e0b);
@@ -396,6 +413,7 @@ h1 {
   font-size: 1rem;
   font-weight: 800;
   text-decoration: none;
+  white-space: nowrap;
   box-shadow: 0 10px 24px -8px rgba(251, 191, 36, 0.6);
   transition:
     transform 0.2s ease,
@@ -1091,13 +1109,18 @@ canvas {
   }
 
   .home-container > .ny-home-card {
-    padding: 4.5rem 1.25rem 1.75rem;
+    gap: 1.25rem;
+    padding: 1.25rem 1.25rem 1.5rem;
     border-radius: 1rem;
   }
 
+  .ny-home-title {
+    font-size: 1.25rem;
+  }
+
   .ny-home-btn {
-    top: 1rem;
-    right: 1rem;
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
   }
 
   .ny-home-timer {
@@ -1309,15 +1332,22 @@ canvas {
 
   .home-container > .ny-home-card {
     min-height: 0;
-    padding: 4.25rem 0.75rem 1.25rem;
+    gap: 1rem;
+    padding: 1rem 0.75rem 1.25rem;
     border-radius: 1rem;
   }
 
+  .ny-home-header {
+    gap: 0.5rem;
+  }
+
+  .ny-home-title {
+    font-size: 1.1rem;
+  }
+
   .ny-home-btn {
-    top: 0.85rem;
-    right: 0.85rem;
-    padding: 0.65rem 1rem;
-    font-size: 0.9rem;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.85rem;
   }
 
   .ny-home-timer {
