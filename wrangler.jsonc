@@ -1,0 +1,23 @@
+{
+  "name": "tbxm-backup-worker",
+  "compatibility_date": "2026-12-29",
+
+  "workers_dev": false,
+  "preview_urls": true,
+
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash"
+  },
+
+  "observability": {
+    "logs": {
+      "enabled": false,
+      "invocation_logs": false,
+      "head_sampling_rate": 0
+    },
+    "traces": {
+      "enabled": false
+    }
+  }
+}
