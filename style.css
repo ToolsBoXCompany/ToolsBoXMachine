@@ -384,28 +384,30 @@ h1 {
 }
 
 .ny-home-header {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   width: 100%;
 }
 
 .ny-home-title {
+  grid-column: 2;
   margin: 0;
   font-size: clamp(1.25rem, 2.5vw, 1.75rem);
   font-weight: 800;
   letter-spacing: -0.02em;
+  text-align: center;
   color: #fde68a;
 }
 
 .ny-home-btn {
   z-index: 1;
+  grid-column: 3;
+  justify-self: end;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-left: auto;
   padding: 0.75rem 1.25rem;
   border-radius: 999px;
   background: linear-gradient(135deg, #fcd34d, #f59e0b);
@@ -467,6 +469,23 @@ h1 {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #cbd5e1;
+}
+
+@media (max-width: 680px) {
+  .ny-home-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .ny-home-title {
+    width: 100%;
+  }
+
+  .ny-home-btn {
+    margin-left: auto;
+  }
 }
 
 .card-btn {
