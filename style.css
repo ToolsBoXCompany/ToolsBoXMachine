@@ -368,18 +368,18 @@ h1 {
   gap: 1.5rem;
   min-height: 11rem;
   padding: 1.5rem 2rem 2rem;
-  border: 1px solid rgba(251, 191, 36, 0.45);
+  border: 1px solid rgba(59, 130, 246, 0.35);
   border-radius: 1.5rem;
   background:
     radial-gradient(
       120% 130% at 0% 0%,
-      rgba(251, 191, 36, 0.16),
+      rgba(59, 130, 246, 0.12),
       transparent 62%
     ),
     var(--card-bg);
   box-shadow:
-    0 0 0 1px rgba(251, 191, 36, 0.16),
-    0 18px 45px -14px rgba(251, 191, 36, 0.4);
+    0 0 0 1px rgba(59, 130, 246, 0.12),
+    0 18px 45px -14px rgba(59, 130, 246, 0.32);
   overflow: hidden;
 }
 
@@ -398,7 +398,7 @@ h1 {
   font-weight: 800;
   letter-spacing: -0.02em;
   text-align: center;
-  color: #fde68a;
+  color: #93c5fd;
 }
 
 .ny-home-btn {
@@ -410,13 +410,13 @@ h1 {
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #fcd34d, #f59e0b);
-  color: #1c1917;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  color: #ffffff;
   font-size: 1rem;
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 10px 24px -8px rgba(251, 191, 36, 0.6);
+  box-shadow: 0 10px 24px -8px rgba(59, 130, 246, 0.6);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
@@ -426,11 +426,11 @@ h1 {
 .ny-home-btn:hover {
   transform: translateY(-2px) scale(1.03);
   filter: brightness(1.05);
-  box-shadow: 0 14px 28px -8px rgba(251, 191, 36, 0.75);
+  box-shadow: 0 14px 28px -8px rgba(59, 130, 246, 0.75);
 }
 
 .ny-home-btn:focus-visible {
-  outline: 2px solid #fde68a;
+  outline: 2px solid #93c5fd;
   outline-offset: 3px;
 }
 
@@ -448,7 +448,7 @@ h1 {
   align-items: center;
   gap: 0.35rem;
   padding: 1rem 0.5rem;
-  border: 1px solid rgba(251, 191, 36, 0.18);
+  border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: 1rem;
   background: rgba(2, 6, 23, 0.35);
 }
@@ -458,9 +458,9 @@ h1 {
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: #fde68a;
+  color: #f8fafc;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 24px rgba(251, 191, 36, 0.35);
+  text-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
 }
 
 .ny-home-label {
