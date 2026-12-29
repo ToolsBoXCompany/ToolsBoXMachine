@@ -6,3 +6,4 @@
 .fseventsd/
 __pycache__/
 *.pyc
+.wrangler
