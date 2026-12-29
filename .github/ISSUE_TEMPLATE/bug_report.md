@@ -3,7 +3,7 @@ name: Bug Report
 about: Report a bug
 title: "[BUG]: "
 labels: bug
-assignees: ToolsBoXCompany
+assignees: RackRunner1
 type: Bug
 
 ---
