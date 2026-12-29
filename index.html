@@ -114,6 +114,39 @@
     </section>
 
     <div class="home-container">
+      <section class="ny-home-card" aria-label="Time until New Year">
+        <a
+          class="ny-home-btn"
+          href="/tools/new-year-countdown/new-year-countdown"
+        >
+          Open Countdown
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <div
+          class="ny-home-timer"
+          role="timer"
+          aria-live="off"
+          aria-label="Time remaining until New Year"
+        >
+          <div class="ny-home-unit">
+            <span class="ny-home-value" id="home-ny-days">&ndash;</span>
+            <span class="ny-home-label">Days</span>
+          </div>
+          <div class="ny-home-unit">
+            <span class="ny-home-value" id="home-ny-hours">&ndash;</span>
+            <span class="ny-home-label">Hours</span>
+          </div>
+          <div class="ny-home-unit">
+            <span class="ny-home-value" id="home-ny-minutes">&ndash;</span>
+            <span class="ny-home-label">Minutes</span>
+          </div>
+          <div class="ny-home-unit">
+            <span class="ny-home-value" id="home-ny-seconds">&ndash;</span>
+            <span class="ny-home-label">Seconds</span>
+          </div>
+        </div>
+      </section>
+
       <a href="/tools/blur/blur" class="card-btn">
         <span class="card-icon">🎨</span>
         <div class="card-text">
@@ -214,5 +247,6 @@
 
     <script src="/ui/include.js" defer></script>
     <script src="/ui/navbar.js" defer></script>
+    <script src="/ui/home-countdown.js" defer></script>
 </body>
 </html>
