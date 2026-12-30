@@ -1,6 +1,7 @@
 {
   "name": "tbxm-backup-worker",
   "compatibility_date": "2026-12-29",
+  "previews": {},
 
   "workers_dev": false,
   "preview_urls": true,
