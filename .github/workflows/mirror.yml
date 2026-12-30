@@ -1,6 +1,9 @@
-name: Rewrite authors and mirror to GitLab
+name: Rewrite authors and mirror
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -9,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: gitlab-mirror
+  group: mirror
   cancel-in-progress: false
 
 jobs:
@@ -21,6 +24,15 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Push main to Cloudflare before history rewrite
+        env:
+          CLOUDFLARE_URL: ${{ secrets.CLOUDFLARE_URL }}
+          CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN }}
+        run: |
+          CLOUDFLARE_TOKEN_SECRET="${CLOUDFLARE_TOKEN%%\?expires=*}"
+          CLOUDFLARE_AUTH_URL="https://x:${CLOUDFLARE_TOKEN_SECRET}@${CLOUDFLARE_URL#https://}"
+          git push --force "$CLOUDFLARE_AUTH_URL" HEAD:main
 
       - name: Rewrite commit authors
         run: |
