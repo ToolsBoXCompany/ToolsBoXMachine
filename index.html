@@ -5,47 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ToolsBoXMachine (TBXM): Free and Private Browser Tools</title>
 
-    <link rel="icon" href="./.assets/logo/fav.png" />
+    <link rel="icon" href="/.assets/logo/fav.png" />
     <script src="/ui/favicon.js"></script>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="./style.css" />
-    <script src="/ui/season.js"></script>
-    <style>
-      html[data-season="new-year"] .home-container > .card-btn[data-seasonal="new-year"] {
-        order: -1;
-        border-color: rgba(251, 191, 36, 0.45);
-        background:
-          radial-gradient(120% 130% at 0% 0%, rgba(251, 191, 36, 0.16), transparent 62%),
-          var(--card-bg);
-        box-shadow:
-          0 0 0 1px rgba(251, 191, 36, 0.16),
-          0 18px 45px -14px rgba(251, 191, 36, 0.4);
-      }
-
-      html[data-season="new-year"] .card-btn[data-seasonal="new-year"]::before {
-        background: linear-gradient(
-          135deg,
-          rgba(251, 191, 36, 0.16) 0%,
-          rgba(245, 158, 11, 0.1) 100%
-        );
-      }
-
-      html[data-season="new-year"] .card-btn[data-seasonal="new-year"] .card-text > div {
-        color: #fcd34d;
-      }
-
-      html[data-season="new-year"] .card-btn[data-seasonal="new-year"] .card-icon {
-        filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.45));
-      }
-
-      html[data-season="new-year"] .card-btn[data-seasonal="new-year"]:hover {
-        border-color: rgba(251, 191, 36, 0.8);
-        background-color: var(--card-hover-bg);
-        box-shadow:
-          0 20px 40px -15px rgba(0, 0, 0, 0.5),
-          0 0 24px rgba(251, 191, 36, 0.28);
-      }
-    </style>
+    <link rel="stylesheet" href="/.assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="/home.css" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="ToolsBoXMachine (TBXM): Free and Private Browser Tools" />
     <meta property="og:url" content="https://www.tbxm.org" />
@@ -95,163 +59,289 @@
     <meta name="twitter:title" content="ToolsBoXMachine (TBXM): Free and Private Browser Tools" />
     <meta name="twitter:image" content="https://www.tbxm.org/og/homepage.png" />
     <meta name="twitter:description" content="Free, privacy-first browser tools for everyday tasks: calculators, QR codes, notes, timers and more. No tracking, no sign-up, no install." />
-  </head>
+    </head>
+  <body><a class="skip" href="#tools">Skip to the toolbox</a>
 
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div id="navbar-placeholder"></div>
-    <main id="main-content" tabindex="-1">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="ToolsBoXMachine home">
+      <img src="/.assets/logo/logo.png" alt="" width="813" height="366">
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="is-active" href="#tools">Tools</a>
+      <a href="/pages/app">App</a>
+      <a href="/pages/philosophy">Philosophy</a>
+      <a href="/pages/about">About</a>
+    </nav>
+    <div class="header-right">
+      <a class="pill-link" href="https://github.com/ToolsBoXCompany/ToolsBoXMachine" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="#tools">Open toolbox <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
 
-    <section class="hero-section">
-      <div class="hero-card">
-        <div class="hero-badge">
-          <span class="hero-badge-dot"></span>
-          Free &middot; Open Source &middot; No Tracking
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="glow"></div>
+        <svg class="ridge" viewBox="0 0 1000 700" preserveAspectRatio="xMaxYMax slice">
+          <defs>
+            <linearGradient id="rg1" x1="0" y1="0" x2=".7" y2="1">
+              <stop offset="0" stop-color="#2c1e14"/>
+              <stop offset="1" stop-color="#120f0c"/>
+            </linearGradient>
+            <linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#402a17"/>
+              <stop offset=".55" stop-color="#1c1510"/>
+              <stop offset="1" stop-color="#100d0b"/>
+            </linearGradient>
+            <radialGradient id="rg-glow" cx=".5" cy=".42" r=".5">
+              <stop offset="0" stop-color="#ff7a2f" stop-opacity=".4"/>
+              <stop offset="1" stop-color="#ff7a2f" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="660" cy="300" r="330" fill="url(#rg-glow)"/>
+          <path d="M90 700 L350 300 L425 365 L520 185 L600 300 L662 248 L758 410 L842 328 L1010 560 L1010 700Z" fill="#171310"/>
+          <path d="M250 700 L470 330 L540 420 L630 238 L710 380 L790 310 L1010 620 L1010 700Z" fill="url(#rg1)"/>
+          <path d="M420 700 L600 400 L650 452 L700 380 L780 470 L860 420 L1010 640 L1010 700Z" fill="url(#rg2)" opacity=".92"/>
+          <path d="M520 185 L560 250 L610 208 L662 290 L700 250 L758 410 L700 340 L640 280 L600 300Z" fill="#ff7a2f" opacity=".1"/>
+          <path d="M630 238 L650 332 L600 300 M790 310 L820 392 L758 410 M842 328 L880 430 L860 420" fill="none" stroke="#ffb27a" stroke-opacity=".2"/>
+          <path d="M250 700 L470 330 M520 185 L600 300 M630 238 L640 332 M860 420 L1010 640 M662 248 L700 250" fill="none" stroke="#ffe4cc" stroke-opacity=".07"/>
+        </svg>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Free · Open source · Client-side</p>
+        <h1 id="title">Everyday tools,<br><span>made effortless.</span></h1>
+        <p class="lede">Twelve slim browser utilities for images, passwords, QR codes, notes and time. Each one runs entirely on your device — no account, no upload, nothing to install.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#tools"><span class="btn-ico" aria-hidden="true">✦</span>Browse the 12 tools <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/tools/new-year-countdown/new-year-countdown">
+            <span class="btn-label">New Year in</span>
+            <span class="cd"><b data-ny-days>--</b>d <b data-ny-hours>--</b>h <b data-ny-minutes>--</b>m <b data-ny-seconds>--</b>s</span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
-        <h1 class="page-title">Welcome to ToolsBoXMachine!</h1>
-        <p class="subtitle">ToolsBoXMachine (TBXM) gives you free and private browser tools for quick digital utilities.</p>
+        <div class="proof">
+          <span class="proof-spark" aria-hidden="true">✦</span>
+          <span>Free forever, Unlicense — <a href="/pages/philosophy">read the philosophy <span aria-hidden="true">→</span></a></span>
+        </div>
+        <div class="popular">
+          <span class="pop-label">Popular:</span>
+          <a class="chip" href="/tools/blur/blur"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none"/><path d="M21 15.5l-4.2-4.2L7 21"/><circle cx="15" cy="12.5" r="3.2" stroke-dasharray="1.4 2.2"/></svg><span>Blur Image</span></a>
+          <a class="chip" href="/tools/password-gen/password-gen"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13L20 3M16.5 6.5L19 9M13.5 9.5L15.5 11.5"/></svg><span>Password Generator</span></a>
+          <a class="chip" href="/tools/qr-gen/qr-gen"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20.5 14v3M14 20.5h3M20.5 19.5v1"/></svg><span>QR Generator</span></a>
+          <a class="chip" href="/tools/timer/timer"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11M7.5 3c0 4.5 9 5 9 9s-9 4.5-9 9M16.5 3c0 4.5-9 5-9 9s9 4.5 9 9"/><path d="M10 17.5h4"/></svg><span>Timer</span></a>
+          <a class="chip" href="/tools/note/note"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8.5 11h7M8.5 15h7M8.5 19h4"/></svg><span>Notes</span></a>
+          <a class="pop-all" href="#tools">All 12 tools <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="showcase" role="img" aria-label="Preview of the Password Generator tool">
+        <div class="app-window">
+          <div class="app-bar">
+            <div class="app-url">
+              <span class="app-dot"></span>
+              <span class="mono">tbxm.org</span><span class="slash">/</span><span>tools</span><span class="slash">/</span><span class="app-cur">password-gen</span>
+            </div>
+            <div class="app-tabs" aria-hidden="true">
+              <span class="is-on">Generator</span>
+              <span>Passphrase</span>
+            </div>
+            <div class="app-status"><span class="green-dot"></span>Runs locally</div>
+          </div>
+
+          <div class="app-body">
+            <div class="gen">
+              <div class="gen-head">
+                <span class="kicker">Generated password</span>
+                <span class="kicker">20 characters</span>
+              </div>
+              <div class="gen-value">
+                <code>kQ7!vR2@mL9#xT4$pW8&amp;</code>
+                <button type="button" class="copy-btn" aria-label="Copy generated password">Copy</button>
+              </div>
+              <div class="strength">
+                <div class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+                <span>Very strong</span>
+                <span class="strength-sub">~ 10²⁶ combinations</span>
+              </div>
+              <div class="gen-opts">
+                <span class="opt opt-tag">Length <b>20</b></span>
+                <span class="opt opt-on"><i></i>A–Z</span>
+                <span class="opt opt-on"><i></i>a–z</span>
+                <span class="opt opt-on"><i></i>0–9</span>
+                <span class="opt opt-on"><i></i>!@#$</span>
+              </div>
+              <div class="gen-foot">
+                <button type="button" class="gen-btn"><span aria-hidden="true">↻</span> Generate new password</button>
+                <span class="gen-note">Nothing is sent or stored.</span>
+              </div>
+            </div>
+
+            <div class="side">
+              <div class="side-head"><span class="kicker">Also in the toolbox</span><span class="kicker">12 total</span></div>
+              <div class="side-grid">
+                <div class="side-tile"><span class="tile-ico"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20.5 14v3M14 20.5h3M20.5 19.5v1"/></svg></span><div><b>QR Generator</b><small>Custom codes, SVG or PNG</small></div></div>
+                <div class="side-tile"><span class="tile-ico"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11M7.5 3c0 4.5 9 5 9 9s-9 4.5-9 9M16.5 3c0 4.5-9 5-9 9s9 4.5 9 9"/><path d="M10 17.5h4"/></svg></span><div><b>Timer</b><small>Countdowns with sounds</small></div></div>
+                <div class="side-tile"><span class="tile-ico"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8.5 11h7M8.5 15h7M8.5 19h4"/></svg></span><div><b>Notes</b><small>Saved in this browser</small></div></div>
+                <div class="side-tile"><span class="tile-ico"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><div><b>Clock</b><small>Analog &amp; digital display</small></div></div>
+              </div>
+              <div class="side-stats">
+                <div><span>Accounts</span><b>0</b></div>
+                <div><span>Uploads</span><b>None</b></div>
+                <div><span>Price</span><b>Free</b></div>
+                <div><span>License</span><b>Unlicense</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <div class="home-container">
-      <section class="ny-home-card" aria-labelledby="ny-home-title">
-        <div class="ny-home-header">
-          <h2 class="ny-home-title" id="ny-home-title">
-            🎆 New Year Countdown
-          </h2>
-          <a
-            class="ny-home-btn"
-            href="/tools/new-year-countdown/new-year-countdown"
-          >
-            Open Countdown
-            <span aria-hidden="true">&rarr;</span>
-          </a>
+    <section class="directory" id="tools" aria-labelledby="dir-title">
+      <div class="dir-head">
+        <div class="dir-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>The toolbox</p>
+          <h2 id="dir-title">Twelve tools.<br><span>One quiet place.</span></h2>
         </div>
-        <div
-          class="ny-home-timer"
-          role="timer"
-          aria-live="off"
-          aria-label="Time remaining until New Year"
-        >
-          <div class="ny-home-unit">
-            <span class="ny-home-value" id="home-ny-days">&ndash;</span>
-            <span class="ny-home-label">Days</span>
+        <div class="dir-tools">
+          <div class="filters" role="group" aria-label="Filter tools by category">
+            <button type="button" data-filter="all" class="is-active" aria-pressed="true">All</button>
+            <button type="button" data-filter="image" aria-pressed="false">Image</button>
+            <button type="button" data-filter="security" aria-pressed="false">Security</button>
+            <button type="button" data-filter="utility" aria-pressed="false">Utility</button>
+            <button type="button" data-filter="productivity" aria-pressed="false">Productivity</button>
           </div>
-          <div class="ny-home-unit">
-            <span class="ny-home-value" id="home-ny-hours">&ndash;</span>
-            <span class="ny-home-label">Hours</span>
-          </div>
-          <div class="ny-home-unit">
-            <span class="ny-home-value" id="home-ny-minutes">&ndash;</span>
-            <span class="ny-home-label">Minutes</span>
-          </div>
-          <div class="ny-home-unit">
-            <span class="ny-home-value" id="home-ny-seconds">&ndash;</span>
-            <span class="ny-home-label">Seconds</span>
-          </div>
+          <label class="search">
+            <svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input type="search" data-tool-search placeholder="Search the toolbox…" aria-label="Search tools" autocomplete="off">
+          </label>
         </div>
-      </section>
+      </div>
+      <div class="dir-meta">
+        <span>Showing <b data-tool-count>12</b> of 12 tools</span>
+        <span>Created by Drayko · Maintained by RackRunner · Est. 2026</span>
+      </div>
+      <div class="tool-grid">
+        <a class="tool" data-cat="image" data-tool="blur" data-search="blur image protect privacy by blurring sensitive parts of images. image" href="/tools/blur/blur">
+  <span class="tool-icon" aria-hidden="true"><svg class="ico tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none"/><path d="M21 15.5l-4.2-4.2L7 21"/><circle cx="15" cy="12.5" r="3.2" stroke-dasharray="1.4 2.2"/></svg></span>
+  <span class="tool-info"><span class="tool-name">Blur Image</span><span class="tool-desc">Protect privacy by blurring sensitive parts of images.</span></span>
+  <span class="tool-meta"><span class="tool-cat">Image</span><span class="tool-num">01</span></span>
+  <span class="tool-arrow" aria-hidden="true"><svg class="ico tarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</a>
+<a class="tool" data-cat="security" data-tool="password" data-search="password generator generate secure passwords or passphrases. security" href="/tools/password-gen/password-gen">
+  <span class="tool-icon" aria-hidden="true"><svg class="ico tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13L20 3M16.5 6.5L19 9M13.5 9.5L15.5 11.5"/></svg></span>
+  <span class="tool-info"><span class="tool-name">Password Generator</span><span class="tool-desc">Generate secure passwords or passphrases.</span></span>
+  <span class="tool-meta"><span class="tool-cat">Security</span><span class="tool-num">02</span></span>
+  <span class="tool-arrow" aria-hidden="true"><svg class="ico tarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</a>
+<a class="tool" data-cat="utility" data-tool="qr-gen" data-search="qr generator create custom qr codes for any link or text. utility" href="/tools/qr-gen/qr-gen">
+  <span class="tool-icon" aria-hidden="true"><svg class="ico tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20.5 14v3M14 20.5h3M20.5 19.5v1"/></svg></span>
+  <span class="tool-info"><span class="tool-name">QR Generator</span><span class="tool-desc">Create custom QR codes for any link or text.</span></span>
+  <span class="tool-meta"><span class="tool-cat">Utility</span><span class="tool-num">03</span></span>
+  <span class="tool-arrow" aria-hidden="true"><svg class="ico tarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</a>
+<a class="tool" data-cat="utility" data-tool="qr-reader" data-search="qr reader scan and decode qr codes to see what is inside. utility" href="/tools/qr-reader/qr-reader">
+  <span class="tool-icon" aria-hidden="true"><svg class="ico tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><rect x="8" y="8" width="3" height="3"/><rect x="13" y="8" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/><path d="M13 13h3v3h-3z"/></svg></span>
+  <span class="tool-info"><span class="tool-name">QR Reader</span><span class="tool-desc">Scan and decode QR codes to see what is inside.</span></span>
+  <span class="tool-meta"><span class="tool-cat">Utility</span><span class="tool-num">04</span></span>
+  <span class="tool-arrow" aria-hidden="true"><svg class="ico tarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</a>
+<a class="tool" data-cat="productivity" data-tool="calculator" data-search="calculator perform basic arithmetic calculations. productivity" href="/tools/calculator/calculator">
+  <span class="tool-icon" aria-hidden="true"><svg class="ico tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01" stroke-width="2.4"/></svg></span>
+  <span class="tool-info"><span class="tool-name">Calculator</span><span class="tool-desc">Perform basic arithmetic calculations.</span></span>
+  <span class="tool-meta"><span class="tool-cat">Productivity</span><span class="tool-num">05</span></span>
+  <span class="tool-arrow" aria-hidden="true"><svg class="ico tarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</a>
+<a class="tool" data-cat="productivity" data-tool="timer" data-search="timer set a clean countdown with sounds and stats. productivity" href="/tools/timer/timer">
+  <span class="tool-icon" aria-hidden="true"><svg class="ico tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h11M6.5 21h11M7.5 3c0 4.5 9 5 9 9s-9 4.5-9 9M16.5 3c0 4.5-9 5-9 9s9 4.5 9 9"/><path d="M10 17.5h4"/></svg></span>
+  <span class="tool-info"><span class="tool-name">Timer</span><span class="tool-desc">Set a clean countdown with sounds and stats.</span></span>
+  <span class="tool-meta"><span class="tool-cat">Productivity</span><span class="tool-num">06</span></span>
+  <span class="tool-arrow" aria-hidden="true"><svg class="ico tarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</a>
+<a class="tool" data-cat="productivity" data-tool="stopwatch" data-search="stopwatch measure elapsed time with laps and fullscreen. productivity" href="/tools/stopwatch/stopwatch">
+  <span class="tool-icon" aria-hidden="true"><svg class="ico tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2.5M9.5 2h5M12 2v4M19 6.5l-1.6 1.6M12 13.5h.01"/></svg></span>
+  <span class="tool-info"><span class="tool-name">Stopwatch</span><span class="tool-desc">Measure elapsed time with laps and fullscreen.</span></span>
+  <span class="tool-meta"><span class="tool-cat">Productivity</span><span class="tool-num">07</span></span>
+  <span class="tool-arrow" aria-hidden="true"><svg class="ico tarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</a>
+<a class="tool" data-cat="utility" data-tool="emoji-keyboard" data-search="emoji keyboard browse and copy emojis with one click. utility" href="/tools/emoji-keyboard/emoji-keyboard">
+  <span class="tool-icon" aria-hidden="true"><svg class="ico tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/></svg></span>
+  <span class="tool-info"><span class="tool-name">Emoji Keyboard</span><span class="tool-desc">Browse and copy emojis with one click.</span></span>
+  <span class="tool-meta"><span class="tool-cat">Utility</span><span class="tool-num">08</span></span>
+  <span class="tool-arrow" aria-hidden="true"><svg class="ico tarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</a>
+<a class="tool" data-cat="productivity" data-tool="notes" data-search="notes create, save, and manage your notes. productivity" href="/tools/note/note">
+  <span class="tool-icon" aria-hidden="true"><svg class="ico tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8.5 11h7M8.5 15h7M8.5 19h4"/></svg></span>
+  <span class="tool-info"><span class="tool-name">Notes</span><span class="tool-desc">Create, save, and manage your notes.</span></span>
+  <span class="tool-meta"><span class="tool-cat">Productivity</span><span class="tool-num">09</span></span>
+  <span class="tool-arrow" aria-hidden="true"><svg class="ico tarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</a>
+<a class="tool" data-cat="productivity" data-tool="clock" data-search="clock a customizable clock with analog and digital display. productivity" href="/tools/clock/clock">
+  <span class="tool-icon" aria-hidden="true"><svg class="ico tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+  <span class="tool-info"><span class="tool-name">Clock</span><span class="tool-desc">A customizable clock with analog and digital display.</span></span>
+  <span class="tool-meta"><span class="tool-cat">Productivity</span><span class="tool-num">10</span></span>
+  <span class="tool-arrow" aria-hidden="true"><svg class="ico tarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</a>
+<a class="tool" data-cat="productivity" data-tool="keyboard-speed" data-search="typing speed test measure your typing speed and accuracy. productivity" href="/tools/keyboard-speed/keyboard-speed">
+  <span class="tool-icon" aria-hidden="true"><svg class="ico tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10" stroke-width="2"/></svg></span>
+  <span class="tool-info"><span class="tool-name">Typing Speed Test</span><span class="tool-desc">Measure your typing speed and accuracy.</span></span>
+  <span class="tool-meta"><span class="tool-cat">Productivity</span><span class="tool-num">11</span></span>
+  <span class="tool-arrow" aria-hidden="true"><svg class="ico tarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</a>
+<a class="tool" data-cat="productivity" data-tool="new-year-countdown" data-search="new year countdown time until and since new year, in your timezone. productivity" href="/tools/new-year-countdown/new-year-countdown">
+  <span class="tool-icon" aria-hidden="true"><svg class="ico tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l1.7 5.1 5.3 1.7-5.3 1.7L12 16.1l-1.7-5.1L5 9.3l5.3-1.7z"/><path d="M19 15.5l.7 2.1 2.3.7-2.3.7-.7 2.1-.7-2.1-2.3-.7 2.3-.7zM5 16l.5 1.5L7 18l-1.5.5L5 20l-.5-1.5L3 18l1.5-.5z"/></svg></span>
+  <span class="tool-info"><span class="tool-name">New Year Countdown</span><span class="tool-desc">Time until and since New Year, in your timezone.</span></span>
+  <span class="tool-meta"><span class="tool-cat">Productivity</span><span class="tool-num">12</span></span>
+  <span class="tool-arrow" aria-hidden="true"><svg class="ico tarrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+</a>
+      </div>
+      <p class="empty" data-empty hidden>No tool matches that search. Try another term or category.</p>
+    </section>
+  </main>
 
-      <a href="/tools/blur/blur" class="card-btn">
-        <span class="card-icon">🎨</span>
-        <div class="card-text">
-          <div>Blur Image</div>
-          <p class="card-desc">Protect privacy by blurring sensitive parts.</p>
+  <footer class="site-footer">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <img src="/.assets/logo/logo.png" alt="ToolsBoXMachine" width="813" height="366">
+        <p>Twelve free browser utilities, built to be quick, private and pleasant to use.</p>
+        <a class="foot-gh" href="https://github.com/ToolsBoXCompany/ToolsBoXMachine" target="_blank" rel="noopener">View source on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="foot-col">
+        <h3>Explore</h3>
+        <a href="#tools">All tools</a>
+        <a href="/pages/app">App</a>
+        <a href="/pages/philosophy">Philosophy</a>
+        <a href="/pages/about">About</a>
+      </div>
+      <div class="foot-col">
+        <h3>Project</h3>
+        <a href="https://github.com/ToolsBoXCompany/ToolsBoXMachine" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://mastodon.social/@rackrunner" target="_blank" rel="noopener">Mastodon ↗</a>
+        <a href="/pages/privacy">Privacy</a>
+        <a href="/pages/licenses">Licenses</a>
+      </div>
+      <div class="foot-col">
+        <h3>New Year <b data-ny-year>2027</b></h3>
+        <div class="foot-cd">
+          <div><b data-ny-days>--</b><span>days</span></div>
+          <div><b data-ny-hours>--</b><span>hrs</span></div>
+          <div><b data-ny-minutes>--</b><span>min</span></div>
+          <div><b data-ny-seconds>--</b><span>sec</span></div>
         </div>
-      </a>
-
-      <a href="/tools/password-gen/password-gen" class="card-btn">
-        <span class="card-icon">🔐</span>
-        <div class="card-text">
-          <div>Password Generator</div>
-          <p class="card-desc">Generate secure passwords or passphrases.</p>
-        </div>
-      </a>
-      <a href="/tools/qr-gen/qr-gen" class="card-btn">
-        <span class="card-icon">📱</span>
-        <div class="card-text">
-          <div>QR Generator</div>
-          <p class="card-desc">Create custom QR codes for any link or text.</p>
-        </div>
-      </a>
-      <a href="/tools/qr-reader/qr-reader" class="card-btn">
-        <span class="card-icon">🔍</span>
-        <div class="card-text">
-          <div>QR Reader</div>
-          <p class="card-desc">Scan and decode QR codes to see what is inside.</p>
-        </div>
-      </a>
-      <a href="/tools/calculator/calculator" class="card-btn">
-        <span class="card-icon">🧮</span>
-        <div class="card-text">
-          <div>Calculator</div>
-          <p class="card-desc">Perform basic arithmetic calculations.</p>
-        </div>
-      </a>
-      <a href="/tools/timer/timer" class="card-btn">
-        <span class="card-icon">⏱️</span>
-        <div class="card-text">
-          <div>Timer</div>
-          <p class="card-desc">Set a clean countdown with sounds and stats.</p>
-        </div>
-      </a>
-      <a href="/tools/stopwatch/stopwatch" class="card-btn">
-        <span class="card-icon">⏲️</span>
-        <div class="card-text">
-          <div>Stopwatch</div>
-          <p class="card-desc">Measure elapsed time with laps and fullscreen.</p>
-        </div>
-      </a>
-      <a href="/tools/emoji-keyboard/emoji-keyboard" class="card-btn">
-        <span class="card-icon">😀</span>
-        <div class="card-text">
-          <div>Emoji Keyboard</div>
-          <p class="card-desc">Browse and copy emojis with one click.</p>
-        </div>
-      </a>
-
-      <a href="/tools/note/note" class="card-btn">
-        <span class="card-icon">📝</span>
-        <div class="card-text">
-          <div>Notes</div>
-          <p class="card-desc">Create, save, and manage your notes.</p>
-        </div>
-      </a>
-
-      <a href="/tools/clock/clock" class="card-btn">
-        <span class="card-icon">🕐</span>
-        <div class="card-text">
-          <div>Clock</div>
-          <p class="card-desc">A customizable clock with analog and digital display.</p>
-        </div>
-      </a>
-
-      <a href="/tools/keyboard-speed/keyboard-speed" class="card-btn">
-        <span class="card-icon">⌨️</span>
-        <div class="card-text">
-          <div>Typing Speed Test</div>
-          <p class="card-desc">Measure your typing speed and accuracy.</p>
-        </div>
-      </a>
-
-      <a
-        href="/tools/new-year-countdown/new-year-countdown"
-        class="card-btn"
-        data-seasonal="new-year"
-      >
-        <span class="card-icon">🎆</span>
-        <div class="card-text">
-          <div>New Year Countdown</div>
-          <p class="card-desc">Time until and since New Year, in your timezone.</p>
-        </div>
-      </a>
+        <a href="/tools/new-year-countdown/new-year-countdown">Open countdown <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
-    </main>
-
-    <div id="footer-placeholder"></div>
-
-    <script src="/ui/include.js" defer></script>
-    <script src="/ui/navbar.js" defer></script>
-    <script src="/ui/home-countdown.js" defer></script>
-</body>
+    <div class="foot-base">
+      <p>© 2026 ToolsBoXMachine · Created by Drayko, maintained by RackRunner. Free under the Unlicense.</p>
+      <nav aria-label="Legal">
+        <a href="/pages/about">About</a>
+        <a href="/pages/privacy">Privacy</a>
+        <a href="/pages/legal">Legal</a>
+        <a href="/pages/terms">Terms</a>
+        <a href="/pages/licenses">Licenses</a>
+      </nav>
+    </div>
+  </footer>
+    <script src="/ui/home.js" defer></script>
+  </body>
 </html>
