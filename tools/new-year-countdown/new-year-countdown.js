@@ -762,7 +762,7 @@
         return rects;
       }
       var nodes = document.querySelectorAll(
-        ".ny-card, .ny-summary, .ny-metrics-section, .ny-info",
+        ".ny-card, .ny-summary, .ny-metrics-section, .ny-info, .footer, #footer-placeholder",
       );
       for (var i = 0; i < nodes.length; i += 1) {
         var r = nodes[i].getBoundingClientRect();
