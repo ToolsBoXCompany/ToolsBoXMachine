@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const THEMES = [
-    { id: "blue", name: "Midnight" },
+    { id: "blue", name: "Ember" },
     { id: "nebula", name: "Nebula" },
     { id: "ocean", name: "Ocean" },
     { id: "forest", name: "Forest" },

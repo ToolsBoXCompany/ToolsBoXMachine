@@ -37,8 +37,8 @@
         border: 2px dashed var(--card-border);
         border-radius: var(--qr-reader-stage-radius);
         background:
-          radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08), transparent 45%),
-          rgba(15, 23, 42, 0.45);
+          radial-gradient(circle at 20% 20%, rgba(255, 122, 47, 0.08), transparent 45%),
+          rgba(22, 18, 16, 0.45);
         overflow: hidden;
         transition:
           border-color 0.25s ease,
@@ -47,14 +47,14 @@
 
       .qr-reader-stage.dragover {
         border-color: var(--primary-color);
-        background: rgba(59, 130, 246, 0.1);
+        background: rgba(255, 122, 47, 0.1);
       }
 
       .qr-reader-stage.has-image {
         min-height: 0;
         border-style: solid;
-        border-color: rgba(59, 130, 246, 0.35);
-        background: #0b1220;
+        border-color: rgba(255, 122, 47, 0.35);
+        background: #100d0b;
       }
 
       .qr-reader-stage canvas {
@@ -69,22 +69,22 @@
           0px,
           calc(var(--qr-reader-stage-radius) - var(--qr-reader-stage-padding))
         );
-        background: #fff;
+        background: #fff6ea;
         cursor: default;
       }
 
       .qr-reader-stage.regenerated {
         --qr-reader-stage-padding: 1rem;
         padding: 1rem 1.5rem;
-        border-color: #ffffff;
-        background: #ffffff;
+        border-color: #fff6ea;
+        background: #fff6ea;
       }
 
       .qr-reader-stage.regenerated canvas {
         width: clamp(140px, 40%, 300px);
         height: auto;
         border-radius: 0;
-        background: #ffffff;
+        background: #fff6ea;
       }
 
       .qr-empty-state {
@@ -94,16 +94,16 @@
         justify-content: center;
         gap: 0.9rem;
         padding: 2rem 1rem;
-        color: #64748b;
+        color: #8f7b6c;
         text-align: center;
       }
 
       .qr-empty-state svg {
-        color: #334155;
+        color: #3a2d24;
       }
 
       .qr-empty-state strong {
-        color: #94a3b8;
+        color: #b09c8c;
         font-size: 1rem;
         font-weight: 600;
       }
@@ -141,9 +141,9 @@
         gap: 0.4rem;
         padding: 0.45rem 0.8rem;
         border-radius: 0.55rem;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        background: rgba(255, 255, 255, 0.05);
-        color: #cbd5e1;
+        border: 1px solid rgba(255, 237, 217, 0.14);
+        background: rgba(255, 237, 217, 0.05);
+        color: #dccabb;
         font-size: 0.8rem;
         font-weight: 600;
         text-decoration: none;
@@ -155,9 +155,9 @@
       }
 
       .qr-action:hover {
-        background: rgba(59, 130, 246, 0.15);
-        border-color: rgba(59, 130, 246, 0.45);
-        color: #dbeafe;
+        background: rgba(255, 122, 47, 0.15);
+        border-color: rgba(255, 122, 47, 0.45);
+        color: #ffe3cc;
       }
 
       .qr-action[hidden] {
@@ -227,7 +227,7 @@
 
       .qr-field-label {
         padding-top: 0.12rem;
-        color: #94a3b8;
+        color: #b09c8c;
         font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.05em;
@@ -235,7 +235,7 @@
       }
 
       .qr-field-value {
-        color: #e2e8f0;
+        color: #ffedd9;
         font-size: 0.95rem;
         line-height: 1.5;
         word-break: break-word;
@@ -249,15 +249,15 @@
       .qr-field-value.mono {
         display: inline-block;
         padding: 0.3rem 0.55rem;
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 237, 217, 0.08);
         border-radius: 0.45rem;
-        background: rgba(2, 6, 23, 0.65);
+        background: rgba(11, 9, 7, 0.65);
         font-family: var(--font-mono);
         font-size: 0.85rem;
       }
 
       .qr-field-value a {
-        color: #93c5fd;
+        color: #ffb27a;
         text-decoration: none;
       }
 
@@ -270,7 +270,7 @@
       }
 
       .qr-dropzone small {
-        color: #64748b;
+        color: #8f7b6c;
         font-size: 0.72rem;
         line-height: 1.4;
       }
@@ -308,7 +308,7 @@
         align-items: center;
         justify-content: center;
         padding: 1.5rem;
-        background: rgba(2, 6, 23, 0.8);
+        background: rgba(11, 9, 7, 0.8);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         animation: fadeIn 0.2s ease-out;
@@ -322,14 +322,14 @@
         width: min(640px, 100%);
         max-height: calc(100vh - 3rem);
         overflow: auto;
-        border: 1px solid rgba(96, 165, 250, 0.28);
+        border: 1px solid rgba(255, 154, 87, 0.28);
         border-radius: 1.25rem;
         background:
-          radial-gradient(120% 120% at 0% 0%, rgba(59, 130, 246, 0.12), transparent 55%),
+          radial-gradient(120% 120% at 0% 0%, rgba(255, 122, 47, 0.12), transparent 55%),
           var(--card-bg);
         box-shadow:
           0 30px 80px rgba(0, 0, 0, 0.65),
-          0 0 0 1px rgba(255, 255, 255, 0.03);
+          0 0 0 1px rgba(255, 237, 217, 0.03);
       }
 
       .qr-modal-head {
@@ -338,12 +338,12 @@
         justify-content: space-between;
         gap: 1rem;
         padding: 1.1rem 1.25rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(255, 237, 217, 0.08);
       }
 
       .qr-modal-head h2 {
         margin: 0;
-        color: #f8fafc;
+        color: #fff6ea;
         font-size: 1.05rem;
         font-weight: 700;
         letter-spacing: -0.01em;
@@ -351,7 +351,7 @@
 
       .qr-modal-head p {
         margin-top: 0.2rem;
-        color: #94a3b8;
+        color: #b09c8c;
         font-size: 0.8rem;
       }
 
@@ -362,10 +362,10 @@
         justify-content: center;
         width: 36px;
         height: 36px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 237, 217, 0.12);
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.05);
-        color: #cbd5e1;
+        background: rgba(255, 237, 217, 0.05);
+        color: #dccabb;
         cursor: pointer;
         transition:
           background 0.2s ease,
@@ -402,11 +402,11 @@
         position: absolute;
         width: min(56%, 280px);
         aspect-ratio: 1;
-        border: 2px solid rgba(96, 165, 250, 0.7);
+        border: 2px solid rgba(255, 154, 87, 0.7);
         border-radius: 1rem;
         box-shadow:
-          0 0 0 100vmax rgba(2, 6, 23, 0.34),
-          0 0 26px rgba(59, 130, 246, 0.45);
+          0 0 0 100vmax rgba(11, 9, 7, 0.34),
+          0 0 26px rgba(255, 122, 47, 0.45);
         pointer-events: none;
       }
 
@@ -418,8 +418,8 @@
         top: 12%;
         height: 2px;
         border-radius: 2px;
-        background: linear-gradient(90deg, transparent, #93c5fd, transparent);
-        box-shadow: 0 0 10px rgba(147, 197, 253, 0.8);
+        background: linear-gradient(90deg, transparent, #ffb27a, transparent);
+        box-shadow: 0 0 10px rgba(255, 178, 122, 0.8);
         animation: qrScanLine 2.4s ease-in-out infinite;
       }
 
@@ -443,8 +443,8 @@
         align-items: center;
         justify-content: center;
         gap: 0.75rem;
-        background: rgba(2, 6, 23, 0.55);
-        color: #cbd5e1;
+        background: rgba(11, 9, 7, 0.55);
+        color: #dccabb;
         font-size: 0.85rem;
       }
 
@@ -455,8 +455,8 @@
       .qr-spinner {
         width: 28px;
         height: 28px;
-        border: 3px solid rgba(147, 197, 253, 0.25);
-        border-top-color: #60a5fa;
+        border: 3px solid rgba(255, 178, 122, 0.25);
+        border-top-color: #ff9a57;
         border-radius: 50%;
         animation: qrSpin 0.8s linear infinite;
       }
@@ -473,11 +473,11 @@
         justify-content: space-between;
         gap: 0.75rem;
         padding: 0.9rem 1.25rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: 1px solid rgba(255, 237, 217, 0.08);
       }
 
       .qr-modal-footer p {
-        color: #94a3b8;
+        color: #b09c8c;
         font-size: 0.8rem;
         line-height: 1.4;
       }
@@ -523,7 +523,7 @@
 
       .qr-error-title {
         margin: 0;
-        color: #f8fafc;
+        color: #fff6ea;
         font-size: 1.05rem;
         font-weight: 700;
         letter-spacing: -0.01em;
@@ -531,7 +531,7 @@
 
       .qr-error-message {
         margin: 0;
-        color: #cbd5e1;
+        color: #dccabb;
         font-size: 0.9rem;
         line-height: 1.55;
       }

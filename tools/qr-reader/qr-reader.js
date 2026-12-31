@@ -296,11 +296,11 @@ function drawLocationOverlay(location, width) {
     else ctx.lineTo(x, y);
   });
   ctx.closePath();
-  ctx.fillStyle = "rgba(59, 130, 246, 0.18)";
+  ctx.fillStyle = "rgba(255, 122, 47, 0.2)";
   ctx.fill();
   ctx.lineWidth = lineWidth;
-  ctx.strokeStyle = "#60a5fa";
-  ctx.shadowColor = "rgba(59, 130, 246, 0.75)";
+  ctx.strokeStyle = "#ff9a57";
+  ctx.shadowColor = "rgba(255, 122, 47, 0.75)";
   ctx.shadowBlur = lineWidth * 2;
   ctx.stroke();
   ctx.restore();

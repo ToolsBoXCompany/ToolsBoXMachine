@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="../../style.css" />
     <style>
       :root {
-        --clock-font: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+        --clock-font: "JetBrains Mono", ui-monospace, "Courier New", monospace;
         --clock-scale: 1;
       }
 
@@ -58,7 +58,7 @@
         font-size: 0.875rem;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: #94a3b8;
+        color: #b09c8c;
         font-weight: 600;
       }
 
@@ -117,9 +117,9 @@
 
       .fullscreen-btn,
       .sidebar-toggle {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        color: #94a3b8;
+        background: rgba(255, 237, 217, 0.05);
+        border: 1px solid rgba(255, 237, 217, 0.1);
+        color: #b09c8c;
         border-radius: 0.5rem;
         width: 36px;
         height: 36px;
@@ -132,7 +132,7 @@
 
       .fullscreen-btn:hover,
       .sidebar-toggle:hover {
-        background: rgba(255, 255, 255, 0.1);
+        background: rgba(255, 237, 217, 0.1);
         color: white;
       }
 
@@ -142,7 +142,7 @@
         width: 100%;
         height: 100%;
         z-index: 9998;
-        background: #020617;
+        background: #0b0907;
         border: none;
         border-radius: 0;
         min-height: 100vh;
@@ -172,11 +172,11 @@
         width: 300px;
         height: 300px;
         border-radius: 50%;
-        background: rgba(15, 23, 42, 0.6);
-        border: 2px solid rgba(255, 255, 255, 0.08);
+        background: rgba(22, 18, 16, 0.6);
+        border: 2px solid rgba(255, 237, 217, 0.08);
         box-shadow:
           0 20px 50px rgba(0, 0, 0, 0.3),
-          inset 0 0 40px rgba(255, 255, 255, 0.02);
+          inset 0 0 40px rgba(255, 237, 217, 0.02);
         transform: scale(calc(var(--analog-scale) * var(--clock-scale)));
         margin: calc(
           150px * (var(--analog-scale) * var(--clock-scale) - 1)
@@ -188,7 +188,7 @@
         position: absolute;
         font-size: 1.1rem;
         font-weight: 600;
-        color: #94a3b8;
+        color: #b09c8c;
         width: 30px;
         height: 30px;
         display: flex;
@@ -207,14 +207,14 @@
       .hand-hour {
         width: 5px;
         height: 75px;
-        background: #e2e8f0;
+        background: #ffedd9;
         z-index: 3;
       }
 
       .hand-minute {
         width: 3.5px;
         height: 100px;
-        background: #94a3b8;
+        background: #b09c8c;
         z-index: 4;
       }
 
@@ -253,7 +253,7 @@
 
       .date-display {
         font-size: calc(var(--date-base) * var(--clock-scale));
-        color: #94a3b8;
+        color: #b09c8c;
         text-align: center;
         position: relative;
         z-index: 10;
@@ -269,7 +269,7 @@
 
       .toggle-row span {
         font-size: 0.9rem;
-        color: #cbd5e1;
+        color: #dccabb;
       }
 
       .toggle-switch {
@@ -288,7 +288,7 @@
       .toggle-slider {
         position: absolute;
         inset: 0;
-        background: #334155;
+        background: #3a2d24;
         border-radius: 24px;
         transition: background 0.3s;
       }
@@ -301,7 +301,7 @@
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        background: #e2e8f0;
+        background: #ffedd9;
         transition: transform 0.3s;
       }
 
@@ -334,7 +334,7 @@
       }
 
       .color-swatch.active {
-        border-color: #fff;
+        border-color: #fff6ea;
         box-shadow: 0 0 12px var(--primary-glow);
       }
 
@@ -345,11 +345,11 @@
 
       .select-trigger {
         width: 100%;
-        background: rgba(15, 23, 42, 0.6);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(22, 18, 16, 0.6);
+        border: 1px solid rgba(255, 237, 217, 0.1);
         border-radius: 0.75rem;
         padding: 0.75rem 1rem;
-        color: #e2e8f0;
+        color: #ffedd9;
         font-size: 0.9rem;
         cursor: pointer;
         display: flex;
@@ -359,12 +359,12 @@
       }
 
       .select-trigger:hover {
-        border-color: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 237, 217, 0.2);
       }
 
       .select-arrow {
         font-size: 0.7rem;
-        color: #94a3b8;
+        color: #b09c8c;
         transition: transform 0.2s;
       }
 
@@ -377,8 +377,8 @@
         top: calc(100% + 4px);
         left: 0;
         right: 0;
-        background: #1e293b;
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #241c17;
+        border: 1px solid rgba(255, 237, 217, 0.1);
         border-radius: 0.75rem;
         max-height: 200px;
         overflow-y: auto;
@@ -397,19 +397,19 @@
 
       .select-option {
         padding: 0.6rem 1rem;
-        color: #cbd5e1;
+        color: #dccabb;
         cursor: pointer;
         font-size: 0.85rem;
         transition: background 0.15s;
       }
 
       .select-option:hover {
-        background: rgba(59, 130, 246, 0.1);
+        background: rgba(255, 122, 47, 0.1);
       }
 
       .select-option.selected {
         color: var(--primary-color);
-        background: rgba(59, 130, 246, 0.1);
+        background: rgba(255, 122, 47, 0.1);
       }
 
       @media (max-width: 768px) {
@@ -568,12 +568,12 @@
             <h3>Font</h3>
             <div class="custom-select-container" id="font-select">
               <div class="select-trigger">
-                <span>Sans Serif</span>
+                <span>Mono</span>
                 <span class="select-arrow">&#9660;</span>
               </div>
               <div class="select-options">
-                <div class="select-option selected" data-value="sans">Sans Serif</div>
-                <div class="select-option" data-value="mono">Mono</div>
+                <div class="select-option" data-value="sans">Sans Serif</div>
+                <div class="select-option selected" data-value="mono">Mono</div>
                 <div class="select-option" data-value="serif">Serif</div>
                 <div class="select-option" data-value="display">Display</div>
                 <div class="select-option" data-value="handwriting">Handwriting</div>
@@ -612,7 +612,7 @@
           <div class="sidebar-section" id="color-section">
             <h3>Color</h3>
             <div class="color-options">
-              <div class="color-swatch active" data-color="#3b82f6" style="background: #3b82f6;"></div>
+              <div class="color-swatch active" data-color="#ff7a2f" style="background: #ff7a2f;"></div>
               <div class="color-swatch" data-color="#a78bfa" style="background: #a78bfa;"></div>
               <div class="color-swatch" data-color="#10b981" style="background: #10b981;"></div>
               <div class="color-swatch" data-color="#f59e0b" style="background: #f59e0b;"></div>

@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeList = document.getElementById("stopwatch-theme-list");
 
   const THEMES = [
-    { id: "blue", name: "Midnight" },
+    { id: "blue", name: "Ember" },
     { id: "nebula", name: "Nebula" },
     { id: "ocean", name: "Ocean" },
     { id: "forest", name: "Forest" },

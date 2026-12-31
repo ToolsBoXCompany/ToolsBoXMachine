@@ -51,9 +51,9 @@
   }
 </style>
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Primary">
   <div class="nav-brand">
-    <a href="/" class="nav-logo-link">
+    <a href="/" class="nav-logo-link" aria-label="ToolsBoXMachine home">
       <img
         src="/.assets/logo/logo.png"
         alt="TBXM Logo"
@@ -65,45 +65,48 @@
     </a>
     <a href="/" class="nav-edition" title="Back to Home" hidden></a>
   </div>
-  <div class="nav-search">
-    <div class="search-input-wrapper">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="11" cy="11" r="8"></circle>
-        <path d="m21 21-4.3-4.3"></path>
-      </svg>
-      <input
-        type="text"
-        id="tool-search"
-        placeholder="Search tools..."
-        autocomplete="off"
-      />
-    </div>
-  </div>
+
   <div class="nav-links">
+    <a href="/#tools" class="nav-link">Tools</a>
     <a href="/pages/app" class="nav-link">App</a>
+    <a href="/pages/philosophy" class="nav-link">Philosophy</a>
+    <a href="/pages/about" class="nav-link">About</a>
+  </div>
+
+  <div class="nav-actions">
+    <div class="nav-search">
+      <div class="search-input-wrapper">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="text"
+          id="tool-search"
+          placeholder="Search tools..."
+          autocomplete="off"
+          aria-label="Search tools"
+        />
+      </div>
+    </div>
     <a
       href="https://github.com/ToolsBoXCompany/ToolsBoXMachine"
       target="_blank"
       rel="noopener noreferrer"
-      class="nav-link"
-      >GitHub</a
-    >
-    <a
-      href="https://mastodon.social/@rackrunner"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="nav-link"
-      >Mastodon</a
+      class="nav-github"
+      aria-label="View source on GitHub"
+      >GitHub <span aria-hidden="true">↗</span></a
     >
   </div>
 </nav>

@@ -35,7 +35,7 @@
         overflow: hidden;
         box-shadow:
           0 40px 90px -40px rgba(0, 0, 0, 0.9),
-          0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+          0 0 0 1px rgba(255, 237, 217, 0.02) inset;
       }
 
       .qr-wizard {
@@ -44,8 +44,8 @@
         flex-direction: column;
         padding: 2rem 2.25rem;
         background:
-          radial-gradient(120% 80% at 0% 0%, rgba(59, 130, 246, 0.1), transparent 55%),
-          linear-gradient(180deg, #0f172a 0%, #0b1220 100%);
+          radial-gradient(120% 80% at 0% 0%, rgba(255, 122, 47, 0.1), transparent 55%),
+          linear-gradient(180deg, #161210 0%, #100d0b 100%);
       }
 
       /* ---------- Progress ---------- */
@@ -62,19 +62,19 @@
         font-weight: 700;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: #64748b;
+        color: #8f7b6c;
       }
 
       .qr-progress-name {
         font-size: 0.8rem;
         font-weight: 600;
-        color: #cbd5e1;
+        color: #dccabb;
       }
 
       .qr-progress-track {
         height: 6px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.07);
+        background: rgba(255, 237, 217, 0.07);
         overflow: hidden;
       }
 
@@ -82,8 +82,8 @@
         height: 100%;
         width: 12.5%;
         border-radius: inherit;
-        background: linear-gradient(90deg, #3b82f6, #a78bfa);
-        box-shadow: 0 0 18px rgba(99, 102, 241, 0.55);
+        background: linear-gradient(90deg, #ff7a2f, #ff9a57);
+        box-shadow: 0 0 18px rgba(255, 178, 122, 0.55);
         transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
       }
 
@@ -119,7 +119,7 @@
         font-size: 1.55rem;
         font-weight: 650;
         letter-spacing: -0.02em;
-        color: #f8fafc;
+        color: #fff6ea;
       }
 
       .qr-step-title:focus {
@@ -129,7 +129,7 @@
       .qr-step-desc {
         max-width: 46ch;
         margin-top: -0.65rem;
-        color: #94a3b8;
+        color: #b09c8c;
         font-size: 0.9rem;
         line-height: 1.55;
       }
@@ -145,36 +145,36 @@
         font-weight: 700;
         letter-spacing: 0.09em;
         text-transform: uppercase;
-        color: #94a3b8;
+        color: #b09c8c;
       }
 
       .qr-input {
         width: 100%;
         padding: 0.95rem 1rem;
-        background: rgba(2, 6, 23, 0.55);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(11, 9, 7, 0.55);
+        border: 1px solid rgba(255, 237, 217, 0.1);
         border-radius: 0.85rem;
-        color: #f8fafc;
+        color: #fff6ea;
         font: inherit;
         font-size: 1rem;
         transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
       }
 
       .qr-input::placeholder {
-        color: #475569;
+        color: #6b5a4d;
       }
 
       .qr-input:focus {
         outline: none;
-        background: rgba(2, 6, 23, 0.85);
+        background: rgba(11, 9, 7, 0.85);
         border-color: var(--primary-color);
-        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+        box-shadow: 0 0 0 4px rgba(255, 122, 47, 0.14);
       }
 
       .qr-field-hint {
         font-size: 0.78rem;
         line-height: 1.5;
-        color: #64748b;
+        color: #8f7b6c;
       }
 
       .qr-field-hint.is-error {
@@ -202,8 +202,8 @@
       }
 
       .qr-select option {
-        background: #0f172a;
-        color: #f8fafc;
+        background: #161210;
+        color: #fff6ea;
       }
 
       .qr-form-grid {
@@ -224,7 +224,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.6rem;
-        color: #cbd5e1;
+        color: #dccabb;
         font-size: 0.85rem;
         cursor: pointer;
         user-select: none;
@@ -244,13 +244,13 @@
         width: 24px;
         height: 24px;
         background: transparent;
-        border: 2px solid #334155;
+        border: 2px solid #3a2d24;
         border-radius: 0.5rem;
         transition: all 0.2s;
       }
 
       .qr-checkbox:hover .qr-checkmark-box {
-        border-color: #475569;
+        border-color: #6b5a4d;
       }
 
       .qr-checkbox input:focus-visible + .qr-checkmark-box {
@@ -264,7 +264,7 @@
       }
 
       .qr-checkmark {
-        color: #fff;
+        color: #fff6ea;
         opacity: 0;
         transition: opacity 0.15s ease;
       }
@@ -301,10 +301,10 @@
         align-items: flex-start;
         gap: 0.65rem;
         padding: 0.85rem;
-        background: rgba(2, 6, 23, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(11, 9, 7, 0.45);
+        border: 1px solid rgba(255, 237, 217, 0.08);
         border-radius: 0.85rem;
-        color: #94a3b8;
+        color: #b09c8c;
         font: inherit;
         text-align: left;
         cursor: pointer;
@@ -312,9 +312,9 @@
       }
 
       .qr-type-option:hover {
-        color: #e2e8f0;
-        border-color: rgba(255, 255, 255, 0.24);
-        background: rgba(2, 6, 23, 0.65);
+        color: #ffedd9;
+        border-color: rgba(255, 237, 217, 0.24);
+        background: rgba(11, 9, 7, 0.65);
         transform: translateY(-1px);
       }
 
@@ -330,8 +330,8 @@
         width: 36px;
         height: 36px;
         border-radius: 0.65rem;
-        background: rgba(255, 255, 255, 0.05);
-        color: #94a3b8;
+        background: rgba(255, 237, 217, 0.05);
+        color: #b09c8c;
         transition: background 0.2s ease, color 0.2s ease;
       }
 
@@ -347,17 +347,17 @@
       }
 
       .qr-type-option.is-active {
-        color: #dbeafe;
-        background: rgba(59, 130, 246, 0.13);
+        color: #ffe3cc;
+        background: rgba(255, 122, 47, 0.13);
         border-color: var(--primary-color);
         box-shadow:
           0 0 0 1px var(--primary-color),
-          0 10px 24px -12px rgba(59, 130, 246, 0.7);
+          0 10px 24px -12px rgba(255, 122, 47, 0.7);
       }
 
       .qr-type-option.is-active .qr-type-icon {
-        background: rgba(59, 130, 246, 0.22);
-        color: #93c5fd;
+        background: rgba(255, 122, 47, 0.22);
+        color: #ffb27a;
       }
 
       /* ---------- Colors ---------- */
@@ -373,16 +373,16 @@
         flex-direction: column;
         gap: 0.6rem;
         padding: 0.85rem;
-        background: rgba(2, 6, 23, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(11, 9, 7, 0.45);
+        border: 1px solid rgba(255, 237, 217, 0.08);
         border-radius: 0.85rem;
         cursor: pointer;
         transition: border-color 0.2s ease, background 0.2s ease;
       }
 
       .qr-color-card:hover {
-        border-color: rgba(255, 255, 255, 0.22);
-        background: rgba(2, 6, 23, 0.65);
+        border-color: rgba(255, 237, 217, 0.22);
+        background: rgba(11, 9, 7, 0.65);
       }
 
       .qr-color-label {
@@ -390,7 +390,7 @@
         font-weight: 700;
         letter-spacing: 0.09em;
         text-transform: uppercase;
-        color: #94a3b8;
+        color: #b09c8c;
       }
 
       .qr-color-value {
@@ -404,14 +404,14 @@
         height: 26px;
         flex-shrink: 0;
         border-radius: 0.45rem;
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 237, 217, 0.18);
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
       }
 
       .qr-hex {
         font-family: var(--font-mono);
         font-size: 0.82rem;
-        color: #e2e8f0;
+        color: #ffedd9;
       }
 
       .qr-color-card input[type="color"] {
@@ -431,7 +431,7 @@
         font-weight: 700;
         letter-spacing: 0.09em;
         text-transform: uppercase;
-        color: #94a3b8;
+        color: #b09c8c;
       }
 
       .qr-presets {
@@ -445,7 +445,7 @@
         width: 38px;
         height: 38px;
         padding: 0;
-        border: 1px solid rgba(148, 163, 184, 0.45);
+        border: 1px solid rgba(176, 156, 140, 0.45);
         border-radius: 50%;
         background-clip: padding-box;
         cursor: pointer;
@@ -458,8 +458,8 @@
       }
 
       .qr-preset.is-active {
-        border-color: #f8fafc;
-        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.7);
+        border-color: #fff6ea;
+        box-shadow: 0 0 0 2px rgba(255, 122, 47, 0.7);
       }
 
       .qr-warning {
@@ -467,10 +467,10 @@
         align-items: flex-start;
         gap: 0.5rem;
         padding: 0.6rem 0.75rem;
-        background: rgba(251, 191, 36, 0.08);
-        border: 1px solid rgba(251, 191, 36, 0.25);
+        background: rgba(255, 122, 47, 0.08);
+        border: 1px solid rgba(255, 122, 47, 0.28);
         border-radius: 0.65rem;
-        color: #fbbf24;
+        color: #ffb27a;
         font-size: 0.78rem;
         line-height: 1.45;
       }
@@ -497,10 +497,10 @@
         align-items: center;
         gap: 0.5rem;
         padding: 0.7rem 0.4rem;
-        background: rgba(2, 6, 23, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(11, 9, 7, 0.45);
+        border: 1px solid rgba(255, 237, 217, 0.08);
         border-radius: 0.8rem;
-        color: #94a3b8;
+        color: #b09c8c;
         font: inherit;
         font-size: 0.72rem;
         line-height: 1.25;
@@ -510,8 +510,8 @@
       }
 
       .qr-option:hover {
-        color: #e2e8f0;
-        border-color: rgba(255, 255, 255, 0.24);
+        color: #ffedd9;
+        border-color: rgba(255, 237, 217, 0.24);
         transform: translateY(-1px);
       }
 
@@ -524,12 +524,12 @@
       }
 
       .qr-option.is-active {
-        color: #dbeafe;
-        background: rgba(59, 130, 246, 0.13);
+        color: #ffe3cc;
+        background: rgba(255, 122, 47, 0.13);
         border-color: var(--primary-color);
         box-shadow:
           0 0 0 1px var(--primary-color),
-          0 10px 24px -12px rgba(59, 130, 246, 0.7);
+          0 10px 24px -12px rgba(255, 122, 47, 0.7);
       }
 
       /* ---------- Logo ---------- */
@@ -540,10 +540,10 @@
         justify-content: center;
         gap: 0.55rem;
         padding: 2rem 1.25rem;
-        background: rgba(2, 6, 23, 0.35);
-        border: 2px dashed rgba(255, 255, 255, 0.12);
+        background: rgba(11, 9, 7, 0.35);
+        border: 2px dashed rgba(255, 237, 217, 0.12);
         border-radius: 1rem;
-        color: #94a3b8;
+        color: #b09c8c;
         text-align: center;
         cursor: pointer;
         transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
@@ -552,8 +552,8 @@
       .qr-dropzone:hover,
       .qr-dropzone.is-dragover {
         border-color: var(--primary-color);
-        background: rgba(59, 130, 246, 0.08);
-        color: #dbeafe;
+        background: rgba(255, 122, 47, 0.08);
+        color: #ffe3cc;
       }
 
       .qr-dropzone[hidden],
@@ -562,7 +562,7 @@
       }
 
       .qr-dropzone svg {
-        color: #64748b;
+        color: #8f7b6c;
       }
 
       .qr-dropzone:hover svg,
@@ -571,14 +571,14 @@
       }
 
       .qr-dropzone strong {
-        color: #e2e8f0;
+        color: #ffedd9;
         font-size: 0.95rem;
         font-weight: 600;
       }
 
       .qr-dropzone small {
         font-size: 0.75rem;
-        color: #64748b;
+        color: #8f7b6c;
       }
 
       .qr-logo-card {
@@ -588,8 +588,8 @@
         align-items: center;
         gap: 0.85rem;
         padding: var(--qr-logo-card-padding);
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 237, 217, 0.03);
+        border: 1px solid rgba(255, 237, 217, 0.1);
         border-radius: var(--qr-logo-card-radius);
       }
 
@@ -598,7 +598,7 @@
         height: 46px;
         object-fit: contain;
         padding: 4px;
-        background: #fff;
+        background: #fff6ea;
         /* Nested border radius: inner = outer radius - card padding */
         border-radius: max(
           var(--radius-control),
@@ -616,7 +616,7 @@
 
       .qr-logo-meta strong {
         overflow: hidden;
-        color: #e2e8f0;
+        color: #ffedd9;
         font-size: 0.85rem;
         font-weight: 600;
         text-overflow: ellipsis;
@@ -625,19 +625,19 @@
 
       .qr-logo-meta span {
         font-size: 0.72rem;
-        color: #64748b;
+        color: #8f7b6c;
       }
 
       .qr-logo-remove {
         padding: 0.45rem 0.7rem;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 237, 217, 0.06);
+        border: 1px solid rgba(255, 237, 217, 0.1);
         /* Nested border radius: inner = outer radius - card padding */
         border-radius: max(
           var(--radius-control),
           calc(var(--qr-logo-card-radius) - var(--qr-logo-card-padding))
         );
-        color: #cbd5e1;
+        color: #dccabb;
         font: inherit;
         font-size: 0.72rem;
         font-weight: 600;
@@ -667,8 +667,8 @@
         display: inline-flex;
         gap: var(--qr-segmented-padding);
         padding: var(--qr-segmented-padding);
-        background: rgba(2, 6, 23, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(11, 9, 7, 0.45);
+        border: 1px solid rgba(255, 237, 217, 0.08);
         border-radius: var(--qr-segmented-radius);
         isolation: isolate;
       }
@@ -679,8 +679,8 @@
         bottom: var(--qr-segmented-padding);
         left: 0;
         width: 0;
-        background: rgba(59, 130, 246, 0.2);
-        box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5);
+        background: rgba(255, 122, 47, 0.2);
+        box-shadow: 0 0 0 1px rgba(255, 122, 47, 0.5);
         /* Nested border radius: inner = outer radius - control padding */
         border-radius: max(
           var(--radius-control),
@@ -704,7 +704,7 @@
           var(--radius-control),
           calc(var(--qr-segmented-radius) - var(--qr-segmented-padding))
         );
-        color: #94a3b8;
+        color: #b09c8c;
         font: inherit;
         font-size: 0.78rem;
         font-weight: 600;
@@ -713,19 +713,19 @@
       }
 
       .qr-segmented button:hover {
-        color: #e2e8f0;
+        color: #ffedd9;
       }
 
       .qr-segmented button.is-active {
-        color: #dbeafe;
+        color: #ffe3cc;
       }
 
       .qr-summary {
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        background: rgba(2, 6, 23, 0.35);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(11, 9, 7, 0.35);
+        border: 1px solid rgba(255, 237, 217, 0.08);
         border-radius: 0.9rem;
       }
 
@@ -735,7 +735,7 @@
         justify-content: space-between;
         gap: 1rem;
         padding: 0.6rem 0.85rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        border-bottom: 1px solid rgba(255, 237, 217, 0.06);
         font-size: 0.8rem;
       }
 
@@ -745,7 +745,7 @@
 
       .qr-summary-row dt {
         flex-shrink: 0;
-        color: #94a3b8;
+        color: #b09c8c;
       }
 
       .qr-summary-row dd {
@@ -753,7 +753,7 @@
         align-items: center;
         gap: 0.4rem;
         min-width: 0;
-        color: #e2e8f0;
+        color: #ffedd9;
       }
 
       .qr-summary-row dd.is-truncated {
@@ -768,7 +768,7 @@
         height: 14px;
         flex-shrink: 0;
         border-radius: 4px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 237, 217, 0.2);
       }
 
       .qr-export-actions {
@@ -796,9 +796,9 @@
       }
 
       .qr-export-primary {
-        background: linear-gradient(135deg, #3b82f6, #6366f1);
-        color: #fff;
-        box-shadow: 0 12px 30px -12px rgba(59, 130, 246, 0.8);
+        background: linear-gradient(135deg, #ff7a2f, #ffb27a);
+        color: #fff6ea;
+        box-shadow: 0 12px 30px -12px rgba(255, 122, 47, 0.8);
       }
 
       .qr-export-primary:hover {
@@ -807,13 +807,13 @@
       }
 
       .qr-export-secondary {
-        background: rgba(255, 255, 255, 0.04);
-        border-color: rgba(255, 255, 255, 0.12);
-        color: #e2e8f0;
+        background: rgba(255, 237, 217, 0.04);
+        border-color: rgba(255, 237, 217, 0.12);
+        color: #ffedd9;
       }
 
       .qr-export-secondary:hover {
-        background: rgba(255, 255, 255, 0.09);
+        background: rgba(255, 237, 217, 0.09);
       }
 
       .qr-export-status {
@@ -856,9 +856,9 @@
       }
 
       .qr-next {
-        background: linear-gradient(135deg, #3b82f6, #6366f1);
-        color: #fff;
-        box-shadow: 0 10px 26px -12px rgba(59, 130, 246, 0.85);
+        background: linear-gradient(135deg, #ff7a2f, #ffb27a);
+        color: #fff6ea;
+        box-shadow: 0 10px 26px -12px rgba(255, 122, 47, 0.85);
       }
 
       .qr-next:hover:not(:disabled) {
@@ -867,14 +867,14 @@
       }
 
       .qr-back {
-        background: rgba(255, 255, 255, 0.04);
-        border-color: rgba(255, 255, 255, 0.1);
-        color: #cbd5e1;
+        background: rgba(255, 237, 217, 0.04);
+        border-color: rgba(255, 237, 217, 0.1);
+        color: #dccabb;
       }
 
       .qr-back:hover:not(:disabled) {
-        background: rgba(255, 255, 255, 0.08);
-        color: #f8fafc;
+        background: rgba(255, 237, 217, 0.08);
+        color: #fff6ea;
       }
 
       .qr-nav-btn:disabled {
@@ -893,7 +893,7 @@
         align-items: center;
         justify-content: center;
         padding: 3rem 2.5rem;
-        background: #ffffff;
+        background: #fff6ea;
         min-height: 640px;
       }
 
@@ -905,15 +905,15 @@
         width: min(100%, 380px);
         aspect-ratio: 1;
         padding: var(--qr-preview-frame-padding);
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: #fff6ea;
+        border: 1px solid #ffedd9;
         border-radius: var(--qr-preview-frame-radius);
-        box-shadow: 0 30px 60px -35px rgba(15, 23, 42, 0.5);
+        box-shadow: 0 30px 60px -35px rgba(22, 18, 16, 0.5);
         transition: border-color 0.25s ease, box-shadow 0.25s ease;
       }
 
       .qr-preview-frame.is-empty {
-        border: 2px dashed #cbd5e1;
+        border: 2px dashed #dccabb;
         box-shadow: none;
       }
 
@@ -998,7 +998,7 @@
         align-items: center;
         gap: 0.55rem;
         padding: 1rem;
-        color: #94a3b8;
+        color: #b09c8c;
         text-align: center;
       }
 
@@ -1007,11 +1007,11 @@
       }
 
       .qr-placeholder svg {
-        color: #cbd5e1;
+        color: #dccabb;
       }
 
       .qr-placeholder strong {
-        color: #475569;
+        color: #6b5a4d;
         font-size: 0.95rem;
         font-weight: 600;
       }

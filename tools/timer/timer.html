@@ -22,14 +22,14 @@
 
     <style>
       .timer-card[data-timer-theme="blue"] {
-        --card-bg: #0f172a;
-        --card-border: #1e293b;
-        --primary-color: #3b82f6;
-        --primary-hover: #2563eb;
-        --primary-glow: rgba(59, 130, 246, 0.5);
-        --timer-accent-rgb: 59, 130, 246;
-        --timer-accent-text: #93c5fd;
-        --timer-fullscreen-bg: #020617;
+        --card-bg: #161210;
+        --card-border: #241c17;
+        --primary-color: #ff7a2f;
+        --primary-hover: #e9641c;
+        --primary-glow: rgba(255, 122, 47, 0.5);
+        --timer-accent-rgb: 255, 122, 47;
+        --timer-accent-text: #ffb27a;
+        --timer-fullscreen-bg: #0b0907;
       }
 
       .timer-card[data-timer-theme="nebula"] {
@@ -120,9 +120,9 @@
       }
 
       .timer-card {
-        --timer-accent-rgb: 59, 130, 246;
-        --timer-accent-text: #93c5fd;
-        --timer-fullscreen-bg: #020617;
+        --timer-accent-rgb: 255, 122, 47;
+        --timer-accent-text: #ffb27a;
+        --timer-fullscreen-bg: #0b0907;
         position: relative;
         display: flex;
         flex-direction: column;
@@ -139,7 +139,7 @@
         border-radius: 1.75rem;
         box-shadow:
           0 35px 80px -40px rgba(0, 0, 0, 0.9),
-          0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+          0 0 0 1px rgba(255, 237, 217, 0.02) inset;
       }
 
       .timer-corner {
@@ -166,10 +166,10 @@
         justify-content: center;
         gap: 0.4rem;
         height: 38px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 237, 217, 0.05);
+        border: 1px solid rgba(255, 237, 217, 0.1);
         border-radius: 0.65rem;
-        color: #94a3b8;
+        color: #b09c8c;
         font: inherit;
         font-size: 0.78rem;
         font-weight: 600;
@@ -192,9 +192,9 @@
 
       .timer-icon-btn:hover,
       .timer-text-btn:hover {
-        background: rgba(255, 255, 255, 0.1);
-        border-color: rgba(255, 255, 255, 0.18);
-        color: #f8fafc;
+        background: rgba(255, 237, 217, 0.1);
+        border-color: rgba(255, 237, 217, 0.18);
+        color: #fff6ea;
         transform: translateY(-1px);
       }
 
@@ -214,8 +214,8 @@
         background: transparent;
         border: 0;
         border-radius: 1rem;
-        color: #f8fafc;
-        font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+        color: #fff6ea;
+        font-family: var(--font-mono), ui-monospace, "Courier New", monospace;
         font-size: clamp(3.2rem, 12vw, 8.5rem);
         font-weight: 800;
         font-variant-numeric: tabular-nums;
@@ -235,7 +235,7 @@
       }
 
       .timer-display:hover:not([readonly]) {
-        color: #dbeafe;
+        color: #ffe3cc;
       }
 
       .timer-display:focus {
@@ -307,7 +307,7 @@
 
       .timer-btn-primary {
         background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
-        color: #fff;
+        color: #fff6ea;
         box-shadow: 0 12px 28px -14px rgba(var(--timer-accent-rgb), 0.9);
       }
 
@@ -317,14 +317,14 @@
       }
 
       .timer-btn-secondary {
-        background: rgba(255, 255, 255, 0.04);
-        border-color: rgba(255, 255, 255, 0.12);
-        color: #e2e8f0;
+        background: rgba(255, 237, 217, 0.04);
+        border-color: rgba(255, 237, 217, 0.12);
+        color: #ffedd9;
       }
 
       .timer-btn-secondary:hover:not(:disabled) {
-        background: rgba(255, 255, 255, 0.09);
-        border-color: rgba(255, 255, 255, 0.18);
+        background: rgba(255, 237, 217, 0.09);
+        border-color: rgba(255, 237, 217, 0.18);
       }
 
       .timer-btn:disabled {
@@ -418,7 +418,7 @@
       }
 
       .timer-modal-title {
-        color: #f8fafc;
+        color: #fff6ea;
         font-size: 1.3rem;
         font-weight: 700;
         letter-spacing: -0.01em;
@@ -426,7 +426,7 @@
 
       .timer-modal-subtitle {
         margin-top: 0.25rem;
-        color: #64748b;
+        color: #8f7b6c;
         font-size: 0.82rem;
         line-height: 1.45;
       }
@@ -439,10 +439,10 @@
         width: 32px;
         height: 32px;
         padding: 0;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 237, 217, 0.05);
+        border: 1px solid rgba(255, 237, 217, 0.08);
         border-radius: 0.55rem;
-        color: #94a3b8;
+        color: #b09c8c;
         cursor: pointer;
         transition:
           background 0.2s ease,
@@ -450,8 +450,8 @@
       }
 
       .timer-modal-close:hover {
-        background: rgba(255, 255, 255, 0.1);
-        color: #f8fafc;
+        background: rgba(255, 237, 217, 0.1);
+        color: #fff6ea;
       }
 
       .timer-sound-list {
@@ -470,10 +470,10 @@
         gap: 0.75rem;
         width: 100%;
         padding: 0.72rem 0.85rem;
-        background: rgba(2, 6, 23, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(11, 9, 7, 0.45);
+        border: 1px solid rgba(255, 237, 217, 0.08);
         border-radius: 0.8rem;
-        color: #cbd5e1;
+        color: #dccabb;
         font: inherit;
         text-align: left;
         cursor: pointer;
@@ -485,12 +485,12 @@
       }
 
       .timer-sound-option:hover {
-        border-color: rgba(255, 255, 255, 0.22);
-        background: rgba(2, 6, 23, 0.68);
+        border-color: rgba(255, 237, 217, 0.22);
+        background: rgba(11, 9, 7, 0.68);
       }
 
       .timer-sound-option.is-active {
-        color: #dbeafe;
+        color: #ffe3cc;
         background: rgba(var(--timer-accent-rgb), 0.13);
         border-color: var(--primary-color);
         box-shadow: 0 0 0 1px var(--primary-color);
@@ -503,9 +503,9 @@
         flex-shrink: 0;
         width: 22px;
         height: 22px;
-        border: 2px solid #334155;
+        border: 2px solid #3a2d24;
         border-radius: 50%;
-        color: #fff;
+        color: #fff6ea;
         transition: background 0.2s ease, border-color 0.2s ease;
       }
 
@@ -537,7 +537,7 @@
       }
 
       .timer-sound-info small {
-        color: #64748b;
+        color: #8f7b6c;
         font-size: 0.72rem;
       }
 
@@ -547,7 +547,7 @@
 
       .timer-sound-play {
         display: inline-flex;
-        color: #64748b;
+        color: #8f7b6c;
       }
 
       .timer-sound-option.is-active .timer-sound-play {
@@ -556,7 +556,7 @@
 
       .timer-volume {
         padding-top: 1rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: 1px solid rgba(255, 237, 217, 0.08);
       }
 
       .timer-volume-head {
@@ -564,7 +564,7 @@
         align-items: center;
         justify-content: space-between;
         margin-bottom: 0.55rem;
-        color: #cbd5e1;
+        color: #dccabb;
         font-size: 0.78rem;
         font-weight: 600;
       }
@@ -579,7 +579,7 @@
         display: flex;
         align-items: center;
         gap: 0.75rem;
-        color: #64748b;
+        color: #8f7b6c;
       }
 
       .timer-volume-row input[type="range"] {
@@ -591,8 +591,8 @@
           to right,
           var(--primary-color) 0%,
           var(--primary-color) var(--volume-fill, 70%),
-          #475569 var(--volume-fill, 70%),
-          #475569 100%
+          #6b5a4d var(--volume-fill, 70%),
+          #6b5a4d 100%
         );
       }
 
@@ -625,7 +625,7 @@
         background: transparent;
         border: 0;
         border-radius: 0.8rem;
-        color: #cbd5e1;
+        color: #dccabb;
         font: inherit;
         text-align: left;
         cursor: pointer;
@@ -634,7 +634,7 @@
 
       .timer-theme-option:hover,
       .timer-theme-option.is-active {
-        color: #f8fafc;
+        color: #fff6ea;
       }
 
       .timer-theme-option:focus-visible {
@@ -648,11 +648,11 @@
         background:
           radial-gradient(
             110% 85% at 50% 0%,
-            var(--preview-glow, rgba(59, 130, 246, 0.45)),
+            var(--preview-glow, rgba(255, 122, 47, 0.45)),
             transparent 65%
           ),
-          var(--preview-bg, #0f172a);
-        border: 2px solid rgba(255, 255, 255, 0.08);
+          var(--preview-bg, #161210);
+        border: 2px solid rgba(255, 237, 217, 0.08);
         border-radius: 0.8rem;
         transition:
           border-color 0.2s ease,
@@ -661,7 +661,7 @@
       }
 
       .timer-theme-option:hover .timer-theme-preview {
-        border-color: rgba(255, 255, 255, 0.24);
+        border-color: rgba(255, 237, 217, 0.24);
         transform: translateY(-1px);
       }
 
@@ -672,8 +672,8 @@
       }
 
       .timer-theme-option[data-theme="blue"] .timer-theme-preview {
-        --preview-bg: #0f172a;
-        --preview-glow: rgba(59, 130, 246, 0.45);
+        --preview-bg: #161210;
+        --preview-glow: rgba(255, 122, 47, 0.45);
       }
 
       .timer-theme-option[data-theme="nebula"] .timer-theme-preview {
@@ -707,8 +707,8 @@
       }
 
       .timer-theme-option[data-theme="mono"] .timer-theme-preview {
-        --preview-bg: #151b23;
-        --preview-glow: rgba(148, 163, 184, 0.4);
+        --preview-bg: #1b1511;
+        --preview-glow: rgba(176, 156, 140, 0.4);
       }
 
       .timer-theme-meta {
@@ -730,14 +730,14 @@
         flex-direction: column;
         gap: 0.35rem;
         padding: 1.1rem 0.75rem;
-        background: rgba(2, 6, 23, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(11, 9, 7, 0.45);
+        border: 1px solid rgba(255, 237, 217, 0.08);
         border-radius: 0.9rem;
         text-align: center;
       }
 
       .timer-stat-value {
-        color: #f8fafc;
+        color: #fff6ea;
         font-size: 1.55rem;
         font-weight: 800;
         font-variant-numeric: tabular-nums;
@@ -745,7 +745,7 @@
       }
 
       .timer-stat-label {
-        color: #64748b;
+        color: #8f7b6c;
         font-size: 0.68rem;
         font-weight: 700;
         letter-spacing: 0.08em;
@@ -773,14 +773,14 @@
 
       .timer-finished-title {
         margin-bottom: 0.4rem;
-        color: #f8fafc;
+        color: #fff6ea;
         font-size: 1.45rem;
         font-weight: 700;
       }
 
       .timer-finished-text {
         margin-bottom: 1.5rem;
-        color: #94a3b8;
+        color: #b09c8c;
         font-size: 0.88rem;
         line-height: 1.5;
       }
@@ -814,12 +814,12 @@
         border: 1px solid var(--card-border);
         border-radius: 1.25rem;
         padding: 2rem;
-        color: #94a3b8;
+        color: #b09c8c;
         line-height: 1.7;
       }
 
       .timer-info h2 {
-        color: #fff;
+        color: #fff6ea;
         font-size: 1.5rem;
         margin: 0 0 0.75rem;
       }
@@ -829,7 +829,7 @@
       }
 
       .timer-info h3 {
-        color: #cbd5e1;
+        color: #dccabb;
         font-size: 1.1rem;
         margin: 1.5rem 0 0.5rem;
       }
@@ -849,7 +849,7 @@
       }
 
       .timer-info strong {
-        color: #e2e8f0;
+        color: #ffedd9;
         font-weight: 600;
       }
 

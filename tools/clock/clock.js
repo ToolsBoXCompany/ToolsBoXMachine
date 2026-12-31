@@ -18,7 +18,7 @@
   const colorSection = document.getElementById("color-section");
   const fontSection = document.getElementById("font-section");
 
-  let accentColor = "#3b82f6";
+  let accentColor = "#ff7a2f";
   let format24 = true;
   let timezone = "local";
   let mode = "digital";
@@ -41,7 +41,7 @@
         top: ${y1}px;
         width: ${isSmall ? 1.5 : 2.5}px;
         height: ${len}px;
-        background: ${isSmall ? "#334155" : "#475569"};
+        background: ${isSmall ? "#33261e" : "#4a392e"};
         transform-origin: center top;
         transform: rotate(${angle}deg);
         border-radius: 1px;
@@ -69,7 +69,7 @@
 
   function applyColor(color) {
     handSecond.style.background = color;
-    centerDot.style.background = toggleSeconds.checked ? color : "#ffffff";
+    centerDot.style.background = toggleSeconds.checked ? color : "#ffedd9";
   }
 
   function getTimeParts() {

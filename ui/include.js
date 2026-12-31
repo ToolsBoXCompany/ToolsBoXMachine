@@ -320,6 +320,49 @@ function initUpPageButton() {
   update();
 }
 
+// Keep the shared footer countdown (New Year) ticking on every page, not only
+// on the homepage where ui/home.js handles it.
+function startFooterCountdown() {
+  const pad = (n) => String(n).padStart(2, "0");
+
+  const tick = () => {
+    const now = new Date();
+    let year = now.getFullYear() + 1;
+    let target = new Date(year, 0, 1, 0, 0, 0, 0);
+    if (now >= target) {
+      year += 1;
+      target = new Date(year, 0, 1, 0, 0, 0, 0);
+    }
+    let diff = Math.max(0, target.getTime() - now.getTime());
+    const days = Math.floor(diff / 86400000);
+    diff -= days * 86400000;
+    const hours = Math.floor(diff / 3600000);
+    diff -= hours * 3600000;
+    const minutes = Math.floor(diff / 60000);
+    diff -= minutes * 60000;
+    const seconds = Math.floor(diff / 1000);
+    const values = {
+      days: pad(days),
+      hours: pad(hours),
+      minutes: pad(minutes),
+      seconds: pad(seconds),
+    };
+    for (const [key, value] of Object.entries(values)) {
+      document.querySelectorAll(`[data-ny-${key}]`).forEach((el) => {
+        el.textContent = value;
+      });
+    }
+    document.querySelectorAll("[data-ny-year]").forEach((el) => {
+      el.textContent = String(year);
+    });
+  };
+
+  tick();
+  if (startFooterCountdown.started) return;
+  startFooterCountdown.started = true;
+  setInterval(tick, 1000);
+}
+
 async function includeHTML() {
   const navbarEl = document.getElementById("navbar-placeholder");
   const footerEl = document.getElementById("footer-placeholder");
@@ -371,6 +414,7 @@ async function includeHTML() {
 
   // Render the suggestions before measuring the footer again.
   renderToolSuggestions(await catalogPromise);
+  startFooterCountdown();
 
   // Stick the footer to the bottom on short pages, including on resize/rotation.
   stickFooterToBottom();
