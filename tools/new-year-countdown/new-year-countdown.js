@@ -472,7 +472,11 @@
   }
 
   function countWeekdays(now, target) {
-    var cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var cursor = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() + 1,
+    );
     var count = 0;
     while (cursor.getTime() < target.getTime()) {
       var day = cursor.getDay();
