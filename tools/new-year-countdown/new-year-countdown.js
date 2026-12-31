@@ -509,7 +509,7 @@
     setTextById("ny-metric-seconds", formatNumber(totalSeconds));
     setTextById(
       "ny-metric-sleeps",
-      formatNumber(Math.ceil(nextDiff / DAY_MS)),
+      formatNumber(Math.floor(nextDiff / DAY_MS)),
     );
     setTextById(
       "ny-metric-weekdays",
