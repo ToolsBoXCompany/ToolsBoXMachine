@@ -29,6 +29,7 @@
         day: { one: "day", other: "days" },
         hour: { one: "hour", other: "hours" },
         minute: { one: "minute", other: "minutes" },
+        second: { one: "second", other: "seconds" },
       },
       calendarSummary: "New Year's Day {year}",
       calendarDescription:
@@ -58,6 +59,7 @@
         day: { one: "jour", other: "jours" },
         hour: { one: "heure", other: "heures" },
         minute: { one: "minute", other: "minutes" },
+        second: { one: "seconde", other: "secondes" },
       },
       calendarSummary: "Jour de l’an {year}",
       calendarDescription:
@@ -87,6 +89,7 @@
         day: { one: "día", other: "días" },
         hour: { one: "hora", other: "horas" },
         minute: { one: "minuto", other: "minutos" },
+        second: { one: "segundo", other: "segundos" },
       },
       calendarSummary: "Año Nuevo {year}",
       calendarDescription:
@@ -116,6 +119,7 @@
         day: { one: "dia", other: "dias" },
         hour: { one: "hora", other: "horas" },
         minute: { one: "minuto", other: "minutos" },
+        second: { one: "segundo", other: "segundos" },
       },
       calendarSummary: "Ano Novo {year}",
       calendarDescription:
@@ -145,6 +149,7 @@
         day: { other: "gün" },
         hour: { other: "saat" },
         minute: { other: "dakika" },
+        second: { other: "saniye" },
       },
       calendarSummary: "Yeni Yıl {year}",
       calendarDescription:
@@ -174,6 +179,7 @@
         day: { other: "hari" },
         hour: { other: "jam" },
         minute: { other: "menit" },
+        second: { other: "detik" },
       },
       calendarSummary: "Tahun Baru {year}",
       calendarDescription:
@@ -208,6 +214,12 @@
           many: "минут",
           other: "минуты",
         },
+        second: {
+          one: "секунда",
+          few: "секунды",
+          many: "секунд",
+          other: "секунды",
+        },
       },
       calendarSummary: "Новый год {year}",
       calendarDescription:
@@ -236,6 +248,7 @@
         day: { other: "天" },
         hour: { other: "小时" },
         minute: { other: "分钟" },
+        second: { other: "秒" },
       },
       calendarSummary: "{year} 年元旦",
       calendarDescription:
@@ -377,6 +390,13 @@
       return plural(h, "hour") + join + plural(m, "minute");
     }
     return plural(m, "minute");
+  }
+
+  function formatStaticRemaining(d, h, m, s) {
+    if (d > 0) return plural(d, "day");
+    if (h > 0) return plural(h, "hour");
+    if (m > 0) return plural(m, "minute");
+    return plural(s, "second");
   }
 
   function formatDay(d) {
@@ -564,7 +584,7 @@
         formatTemplate(i18n.staticCountdown, {
           year: state.yearEnd.getFullYear(),
           date: newYearDate,
-          remaining: plural(d, "day"),
+          remaining: formatStaticRemaining(d, h, m, s),
         }),
       );
     }
