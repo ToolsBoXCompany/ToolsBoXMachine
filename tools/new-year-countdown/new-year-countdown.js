@@ -717,6 +717,8 @@
     var spawnTimer = 0;
     var nextSpawn = 250;
     var lastTime = 0;
+    var lastScrollX = window.scrollX || window.pageXOffset || 0;
+    var lastScrollY = window.scrollY || window.pageYOffset || 0;
 
     function resize() {
       width = window.innerWidth;
@@ -725,6 +727,30 @@
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function shiftBurstsForScroll() {
+      var scrollX = window.scrollX || window.pageXOffset || 0;
+      var scrollY = window.scrollY || window.pageYOffset || 0;
+      var dx = scrollX - lastScrollX;
+      var dy = scrollY - lastScrollY;
+      lastScrollX = scrollX;
+      lastScrollY = scrollY;
+      if (!dx && !dy) return;
+      for (var b = 0; b < bursts.length; b += 1) {
+        var burst = bursts[b];
+        burst.x -= dx;
+        burst.y -= dy;
+        for (var p = 0; p < burst.particles.length; p += 1) {
+          var particle = burst.particles[p];
+          particle.x -= dx;
+          particle.y -= dy;
+          for (var t = 0; t < particle.trail.length; t += 1) {
+            particle.trail[t].x -= dx;
+            particle.trail[t].y -= dy;
+          }
+        }
+      }
     }
 
     function getOccluders() {
@@ -835,7 +861,13 @@
           trail: [{ x: ox, y: oy }],
         });
       }
-      bursts.push({ particles: particles, life: 0 });
+      bursts.push({
+        particles: particles,
+        life: 0,
+        x: ox,
+        y: oy,
+        reach: radius * 1.4 + 50,
+      });
     }
 
     function frame(timestamp) {
@@ -857,7 +889,13 @@
       for (var b = bursts.length - 1; b >= 0; b -= 1) {
         var burst = bursts[b];
         burst.life += dt;
-        if (!burst.particles.length) {
+        if (
+          !burst.particles.length ||
+          burst.x + burst.reach < 0 ||
+          burst.x - burst.reach > width ||
+          burst.y + burst.reach < 0 ||
+          burst.y - burst.reach > height
+        ) {
           bursts.splice(b, 1);
           continue;
         }
@@ -916,13 +954,9 @@
       resize();
       bursts = [];
     });
-    window.addEventListener(
-      "scroll",
-      function () {
-        bursts = [];
-      },
-      { passive: true },
-    );
+    window.addEventListener("scroll", shiftBurstsForScroll, {
+      passive: true,
+    });
     window.addEventListener("ny-fullscreen-change", function () {
       bursts = [];
       if (cardEl && cardEl.classList.contains("ny-fullscreen")) {
