@@ -460,18 +460,21 @@ h1 {
 
 @media (max-width: 680px) {
   .ny-home-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
+    display: contents;
   }
 
   .ny-home-title {
+    order: 1;
     width: 100%;
   }
 
+  .ny-home-timer {
+    order: 2;
+  }
+
   .ny-home-btn {
-    margin-left: auto;
+    order: 3;
+    align-self: flex-end;
   }
 }
 
