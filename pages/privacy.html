@@ -220,21 +220,27 @@
         <section>
           <h2>Server and network information</h2>
           <p>
-            When your browser requests a page or file, the hosting and network
-            providers necessarily handle technical connection information,
-            which may include an IP address, request time, requested resource,
-            browser information, and referrer information. This is used to
-            deliver the site and protect its availability and security. TBXM
-            does not operate analytics, advertising, or visitor-profiling
-            software in the site code reviewed for this policy.
+            When your browser requests a page or file, the web server
+            necessarily processes technical connection information to deliver
+            the site and protect its availability and security. This may
+            include your IP address, request time, requested resource, HTTP
+            method, browser information (such as the User-Agent) and other
+            request headers, referrer information, TLS connection details
+            (protocol, cipher suite, server name), response status, response
+            headers, and the size of the response.
           </p>
           <p>
-            The site is hosted by OVHcloud. The actual logs, access, and
-            retention periods depend on the hosting and network configuration
-            and the providers' security and legal requirements. The publisher
-            must verify the applicable settings and retention periods with
-            OVHcloud; this policy does not claim that no provider-side logs
-            exist.
+            The site is hosted on an OVHcloud virtual server (VPS) located in
+            France and served by the Caddy web server. The website access logs
+            stored on that server are retained for a maximum of 24 hours: they
+            are automatically cleared every day at midnight (00:00
+            Europe/Paris time, CET or CEST depending on daylight saving time).
+            OVHcloud provides the hosting infrastructure and may process its
+            own account and technical data under its
+            <a href="https://www.ovhcloud.com/fr/personal-data-protection/" target="_blank" rel="noopener noreferrer">privacy policy</a>;
+            the publisher does not receive separate OVHcloud HTTP access logs
+            for the site. TBXM does not operate analytics, advertising, or
+            visitor-profiling software.
           </p>
         </section>
 
@@ -256,10 +262,26 @@
           <p>
             This information is used only for security purposes. It is not used
             for analytics, advertising, or visitor profiling, and it is not used
-            to identify you directly. These security logs are kept for a
-            maximum of 24 hours: they are automatically cleared every day at
-            midnight (00:00 Central European Time, CET or CEST depending on
-            daylight saving time).
+            to identify you directly. The access security logs are kept for a
+            maximum of 24 hours and are automatically cleared every day at
+            midnight (00:00 Europe/Paris time, CET or CEST depending on
+            daylight saving time). Security alerts and ban decisions generated
+            locally by CrowdSec from visitor requests are subject to the same
+            maximum 24-hour period; internal CrowdSec logs are cleared at the
+            same time, and expired ban decisions are removed daily.
+          </p>
+          <p>
+            The CrowdSec instance is enrolled in CrowdSec's community
+            services. Security signals (alerts) generated from suspicious
+            activity on the server, including suspicious requests, may be
+            shared with CrowdSec's Central API, including the source IP
+            address and related request context, to contribute to
+            community threat intelligence. CrowdSec community blocklists of
+            known malicious IP addresses are also downloaded to protect the
+            site; these downloaded lists are kept locally for up to 7 days
+            while they are current. CrowdSec is a French company; data shared
+            with its Central API is processed under
+            <a href="https://www.crowdsec.net/privacy-policy" target="_blank" rel="noopener noreferrer">CrowdSec's privacy policy</a>.
           </p>
         </section>
 
@@ -267,7 +289,14 @@
           <h2>Third-party technical services</h2>
           <ul>
             <li>
-              <strong>Cloudflare:</strong> used to manage the domain's DNS.
+              <strong>Cloudflare:</strong> manages the domain's DNS. It also
+              acts as a reverse proxy for the apex domain <code>tbxm.org</code>,
+              which redirects to <code>www.tbxm.org</code>, so connection data
+              for requests to that domain passes through Cloudflare. Cloudflare
+              Email Routing handles incoming email for the
+              <code>tbxm.org</code> contact addresses, and Cloudflare receives
+              DMARC aggregate reports. See
+              <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a>.
             </li>
             <li>
               <strong>Spaceship:</strong> the domain-name registrar. It handles
@@ -275,8 +304,15 @@
               website host.
             </li>
             <li>
-              <strong>OVHcloud:</strong> the website host and the provider to
-              contact about hosting-related records.
+              <strong>OVHcloud:</strong> the website host (virtual server
+              located in France) and the provider to contact about
+              hosting-related records.
+            </li>
+            <li>
+              <strong>CrowdSec:</strong> the security detection software used on
+              the server and its community threat-intelligence service
+              (established in France), as described in the security logs
+              section above.
             </li>
           </ul>
           <p>
@@ -285,21 +321,42 @@
             will handle it under its own privacy terms.
           </p>
           <p>
-            Because these providers may operate in multiple countries, technical
-            data may be processed outside the European Economic Area. The exact
-            locations and transfer safeguards must be checked against the
-            current provider terms and account settings before relying on this
-            notice.
+            OVHcloud and CrowdSec are established in France in the European
+            Union. Cloudflare, Inc. and Spaceship, Inc. are established in the
+            United States and may process data outside the European Economic
+            Area. Where personal data is transferred outside the EEA, the
+            transfer relies on the safeguards provided by the relevant
+            provider (such as the European Commission's Standard Contractual
+            Clauses or an adequacy decision such as the EU-US Data Privacy
+            Framework where applicable), as described in that provider's
+            privacy policy.
+          </p>
+        </section>
+
+        <section>
+          <h2>Contact by email</h2>
+          <p>
+            If you send an email to
+            <a href="mailto:rackrunner@tbxm.org">rackrunner@tbxm.org</a> or
+            <a href="mailto:security@tbxm.org">security@tbxm.org</a>, your
+            email address, the content of your message, any attachments, and
+            technical email metadata are processed to answer your request.
+            Incoming emails are routed through Cloudflare Email Routing before
+            delivery to the publisher's mailbox. This processing is based on
+            the publisher's legitimate interest in responding to messages (or
+            on steps taken at your request before entering into a contract,
+            where applicable). Emails are kept only for as long as necessary
+            to handle the request and to comply with legal obligations.
           </p>
         </section>
 
         <section>
           <h2>Cookies and similar technologies</h2>
           <p>
-            The site code reviewed for this policy does not use advertising or
-            analytics cookies. The Notes and Timer features use browser local
-            storage as described above. Local storage is a technology on your
-            device and is subject to rules that are distinct from the GDPR.
+            The site does not use advertising or analytics cookies. The Notes
+            and Timer features use browser local storage as described above.
+            Local storage is a technology on your device and is subject to
+            rules that are distinct from the GDPR.
           </p>
           <p>
             The only cookie set by the site is <strong>tbxm_notes_session</strong>,
@@ -322,24 +379,29 @@
         <section>
           <h2>Legal basis and retention</h2>
           <p>
-            The limited technical processing needed to deliver and secure the
-            site is based on the publisher's legitimate interest in operating
-            and protecting the service, including the security logs described
-            above. Browser-local data is kept on your
-            device for the functionality you use and remains there until you
-            delete it or clear the site's browser data. Provider-side technical
-            data is retained according to the applicable provider settings and
-            the time needed for security and legal requirements; the precise
-            periods must be confirmed with the providers.
+            The processing needed to deliver and secure the site is based on
+            the publisher's legitimate interest in operating and protecting
+            the service, including the access logs, CrowdSec security
+            processing, and sharing of security signals described above.
+            Website access logs and local CrowdSec alerts and decisions derived
+            from visits are kept for a maximum of 24 hours and cleared every
+            day at midnight (00:00 Europe/Paris time, CET or CEST depending on
+            daylight saving time). CrowdSec community blocklists are kept for
+            up to 7 days while they are current, and email correspondence is
+            kept as described above. Browser-local data is kept on your device
+            for the functionality you use and remains there until you delete
+            it or clear the site's browser data. Data processed directly by the
+            third-party providers (OVHcloud, Cloudflare, Spaceship, CrowdSec)
+            is retained according to their own privacy policies and settings.
           </p>
         </section>
 
         <section>
           <h2>Your rights</h2>
           <p>
-            Where the GDPR applies to personal data processed for the site, you
-            may request access, correction, deletion, restriction, or object to
-            processing, and may exercise portability rights where applicable.
+            Under the GDPR, you may request access, correction, deletion,
+            restriction, or object to processing, and may exercise portability
+            rights where applicable.
             If a processing activity is based on consent, you may withdraw that
             consent at any time.
             Contact
@@ -350,8 +412,7 @@
             <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer">French Data Protection Authority (CNIL)</a>.
           </p>
           <p>
-            TBXM does not use automated decisions or profiling in the site code
-            reviewed for this policy.
+            TBXM does not use automated decisions or profiling.
           </p>
         </section>
 

@@ -22,7 +22,7 @@
     },
     {
       "label": "Hosting",
-      "value": "Self-hosted on our own server (static site, no logs)"
+      "value": "Self-hosted on an OVHcloud VPS (static site, access logs cleared daily at 00:00 CET/CEST, 24h maximum)"
     },
     {
       "label": "No frameworks",

@@ -105,7 +105,7 @@ ToolsBoXMachine (TBXM) is a free, open-source collection of browser-based utilit
 ## Technical Details
 
 - **Rendering:** Static HTML + vanilla JavaScript
-- **Hosting:** Self-hosted on our own server (static site, no logs)
+- **Hosting:** Self-hosted on an OVHcloud VPS (static site, access logs cleared daily at 00:00 CET/CEST, 24h maximum)
 - **No frameworks:** Pure HTML, CSS, JS with no React and no build step
 - **Privacy:** All data processed in-browser via localStorage
 - **Accessibility:** Responsive design, keyboard navigable
