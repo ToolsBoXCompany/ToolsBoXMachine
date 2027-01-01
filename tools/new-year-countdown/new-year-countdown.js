@@ -598,12 +598,17 @@
       state.mode === "elapsed" ? i18n.progressElapsed : i18n.progressCountdown,
     );
 
-    var yearLen = state.yearEnd.getTime() - state.yearStart.getTime();
-    var yearDone = now.getTime() - state.yearStart.getTime();
-    var pct =
-      yearLen > 0
-        ? Math.min(100, Math.max(0, (yearDone / yearLen) * 100))
-        : 0;
+    var pct;
+    if (state.mode === "elapsed") {
+      pct = 100;
+    } else {
+      var yearLen = state.yearEnd.getTime() - state.yearStart.getTime();
+      var yearDone = now.getTime() - state.yearStart.getTime();
+      pct =
+        yearLen > 0
+          ? Math.min(100, Math.max(0, (yearDone / yearLen) * 100))
+          : 0;
+    }
     setWidth(elFill, pct.toFixed(3) + "%");
     setText(elPct, pct.toFixed(2) + "%");
 
