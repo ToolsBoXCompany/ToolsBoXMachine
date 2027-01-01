@@ -1,6 +1,5 @@
-// Live countdown to the next New Year shown at the top of the homepage during
-// the New Year season. It removes itself once New Year has passed in the
-// visitor's local timezone.
+// Live countdown to the next New Year shown at the top of the homepage from
+// December 27 until New Year in the visitor's local timezone.
 (() => {
   const days = document.getElementById("home-ny-days");
   const hours = document.getElementById("home-ny-hours");
@@ -23,7 +22,7 @@
 
   function render() {
     const now = new Date();
-    const inSeason = now.getMonth() === 11 && now.getDate() >= 20;
+    const inSeason = now.getMonth() === 11 && now.getDate() >= 27;
     const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
 
     if (!inSeason || now >= target) {
