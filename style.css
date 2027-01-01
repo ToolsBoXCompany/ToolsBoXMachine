@@ -373,6 +373,10 @@ h1 {
   background: var(--card-bg);
 }
 
+.home-container > .ny-home-card[hidden] {
+  display: none;
+}
+
 .ny-home-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
