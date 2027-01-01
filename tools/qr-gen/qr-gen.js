@@ -811,7 +811,7 @@ function makeThumb(modules, overrides = {}) {
   return canvas;
 }
 
-function buildOptions(container, items, stateKey, thumbFactory) {
+function buildOptions(container, items, stateKey, thumbFactory, onSelect) {
   items.forEach((item) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -832,6 +832,7 @@ function buildOptions(container, items, stateKey, thumbFactory) {
         other.classList.toggle("is-active", active);
         other.setAttribute("aria-pressed", String(active));
       });
+      if (onSelect) onSelect(item.value);
       refreshPreview();
     });
 
@@ -839,20 +840,33 @@ function buildOptions(container, items, stateKey, thumbFactory) {
   });
 }
 
+function buildCenterOptions() {
+  el.centerOptions.replaceChildren();
+  buildOptions(el.centerOptions, CENTER_STYLES, "centerStyle", (value) =>
+    makeThumb(FINDER_MODULES, {
+      cornersSquareType: state.markerStyle,
+      cornersDotType: value,
+    }),
+  );
+}
+
 buildOptions(el.dotOptions, DOT_STYLES, "dotStyle", (value) =>
   makeThumb(DOT_PREVIEW_MODULES, { dotsType: value }),
 );
 
-buildOptions(el.markerOptions, MARKER_STYLES, "markerStyle", (value) =>
-  makeThumb(FINDER_MODULES, {
-    cornersSquareType: value,
-    cornersDotType: value === "dot" ? "dot" : "square",
-  }),
+buildOptions(
+  el.markerOptions,
+  MARKER_STYLES,
+  "markerStyle",
+  (value) =>
+    makeThumb(FINDER_MODULES, {
+      cornersSquareType: value,
+      cornersDotType: value === "dot" ? "dot" : "square",
+    }),
+  buildCenterOptions,
 );
 
-buildOptions(el.centerOptions, CENTER_STYLES, "centerStyle", (value) =>
-  makeThumb(FINDER_MODULES, { cornersDotType: value }),
-);
+buildCenterOptions();
 
 /* ------------------------------------------------------------------ */
 /* Logo step                                                           */
