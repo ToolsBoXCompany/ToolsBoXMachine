@@ -840,13 +840,33 @@ function buildOptions(container, items, stateKey, thumbFactory, onSelect) {
   });
 }
 
+function buildMarkerOptions() {
+  el.markerOptions.replaceChildren();
+  buildOptions(
+    el.markerOptions,
+    MARKER_STYLES,
+    "markerStyle",
+    (value) =>
+      makeThumb(FINDER_MODULES, {
+        cornersSquareType: value,
+        cornersDotType: state.centerStyle,
+      }),
+    buildCenterOptions,
+  );
+}
+
 function buildCenterOptions() {
   el.centerOptions.replaceChildren();
-  buildOptions(el.centerOptions, CENTER_STYLES, "centerStyle", (value) =>
-    makeThumb(FINDER_MODULES, {
-      cornersSquareType: state.markerStyle,
-      cornersDotType: value,
-    }),
+  buildOptions(
+    el.centerOptions,
+    CENTER_STYLES,
+    "centerStyle",
+    (value) =>
+      makeThumb(FINDER_MODULES, {
+        cornersSquareType: state.markerStyle,
+        cornersDotType: value,
+      }),
+    buildMarkerOptions,
   );
 }
 
@@ -854,18 +874,7 @@ buildOptions(el.dotOptions, DOT_STYLES, "dotStyle", (value) =>
   makeThumb(DOT_PREVIEW_MODULES, { dotsType: value }),
 );
 
-buildOptions(
-  el.markerOptions,
-  MARKER_STYLES,
-  "markerStyle",
-  (value) =>
-    makeThumb(FINDER_MODULES, {
-      cornersSquareType: value,
-      cornersDotType: value === "dot" ? "dot" : "square",
-    }),
-  buildCenterOptions,
-);
-
+buildMarkerOptions();
 buildCenterOptions();
 
 /* ------------------------------------------------------------------ */
