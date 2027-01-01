@@ -1,18 +1,33 @@
 const platformTabs = document.querySelectorAll(".platform-tab");
 const platformIndicator = document.querySelector(".platform-indicator");
-platformTabs.forEach((tab, index) => {
+
+function activatePlatform(name, tab) {
+  const tabs = Array.from(platformTabs);
+  const index = tabs.indexOf(tab);
+  if (index === -1) return;
+
+  platformIndicator.style.transform = `translateX(calc(${index} * (100% + 0.35rem)))`;
+  platformTabs.forEach((t) => {
+    const active = t === tab;
+    t.classList.toggle("active", active);
+    t.setAttribute("aria-selected", String(active));
+    t.tabIndex = active ? 0 : -1;
+  });
+  document.querySelectorAll(".platform-panel").forEach((panel) => {
+    panel.hidden = panel.id !== `panel-${name}`;
+  });
+}
+
+platformTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
-    const name = tab.dataset.tab;
-    platformIndicator.style.transform = `translateX(calc(${index} * (100% + 0.35rem)))`;
-    platformTabs.forEach((t) => {
-      const active = t === tab;
-      t.classList.toggle("active", active);
-      t.setAttribute("aria-selected", String(active));
-      t.tabIndex = active ? 0 : -1;
-    });
-    document.querySelectorAll(".platform-panel").forEach((panel) => {
-      panel.hidden = panel.id !== `panel-${name}`;
-    });
+    activatePlatform(tab.dataset.tab, tab);
+  });
+});
+
+document.querySelectorAll('a[href="#linux"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    const linuxTab = document.querySelector('.platform-tab[data-tab="linux"]');
+    if (linuxTab) activatePlatform("linux", linuxTab);
   });
 });
 
