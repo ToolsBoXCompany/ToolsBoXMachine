@@ -230,16 +230,28 @@
             headers, and the size of the response.
           </p>
           <p>
-            The site is hosted on an OVHcloud virtual server (VPS) located in
-            France and served by the Caddy web server. The website access logs
-            stored on that server are retained for a maximum of 24 hours: they
-            are automatically cleared every day at midnight (00:00
-            Europe/Paris time, CET or CEST depending on daylight saving time).
-            OVHcloud provides the hosting infrastructure and may process its
-            own account and technical data under its
+            The main site (<code>www.tbxm.org</code>) is hosted on an OVHcloud
+            virtual server (VPS) located in France and served by the Caddy web
+            server. The website access logs stored on that server are retained
+            for a maximum of 24 hours: they are automatically cleared every day
+            at midnight (00:00 Europe/Paris time, CET or CEST depending on
+            daylight saving time). OVHcloud provides the hosting infrastructure
+            and may process its own account and technical data under its
             <a href="https://www.ovhcloud.com/fr/personal-data-protection/" target="_blank" rel="noopener noreferrer">privacy policy</a>;
             the publisher does not receive separate OVHcloud HTTP access logs
-            for the site. TBXM does not operate analytics, advertising, or
+            for the site.
+          </p>
+          <p>
+            A backup copy of the site is available at
+            <code>backup.tbxm.org</code>. It is hosted on Cloudflare Workers
+            (Cloudflare, Inc.), not on the OVHcloud server: requests to that
+            address are served and handled by Cloudflare's infrastructure, and
+            Cloudflare processes the corresponding technical connection data
+            under its own
+            <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">privacy policy</a>.
+            The server-side logging and retention rules described in this
+            policy for the main site do not apply to that Cloudflare-hosted
+            backup site. TBXM does not operate analytics, advertising, or
             visitor-profiling software.
           </p>
         </section>
@@ -247,9 +259,10 @@
         <section>
           <h2>Security logs (CrowdSec)</h2>
           <p>
-            As soon as you visit the site, the following information is stored
-            in security logs for security purposes, in order to detect and block
-            malicious activity with the CrowdSec program:
+            As soon as you visit the main site (<code>www.tbxm.org</code>), the
+            following information is stored in security logs for security
+            purposes, in order to detect and block malicious activity with the
+            CrowdSec program:
           </p>
           <ul>
             <li>your IP address;</li>
@@ -292,11 +305,12 @@
           <h2>Third-party technical services</h2>
           <ul>
             <li>
-              <strong>Cloudflare:</strong> manages the domain's DNS. It also
-              acts as a reverse proxy for the apex domain <code>tbxm.org</code>,
-              which redirects to <code>www.tbxm.org</code>, so connection data
-              for requests to that domain passes through Cloudflare. Cloudflare
-              Email Routing handles incoming email for the
+              <strong>Cloudflare:</strong> manages the domain's DNS. It hosts
+              the backup site at <code>backup.tbxm.org</code> on Cloudflare
+              Workers. It also acts as a reverse proxy for the apex domain
+              <code>tbxm.org</code>, which redirects to <code>www.tbxm.org</code>,
+              so connection data for requests to that domain passes through
+              Cloudflare. Cloudflare Email Routing handles incoming email for the
               <code>tbxm.org</code> contact addresses, and Cloudflare receives
               DMARC aggregate reports. See
               <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a>.
@@ -394,7 +408,8 @@
             about 8 days), and email correspondence is kept as described above. Browser-local data is kept on your device
             for the functionality you use and remains there until you delete
             it or clear the site's browser data. Data processed directly by the
-            third-party providers (OVHcloud, Cloudflare, Spaceship, CrowdSec)
+            third-party providers (OVHcloud, Cloudflare — including for the
+            backup site hosted on Cloudflare Workers — Spaceship, and CrowdSec)
             is retained according to their own privacy policies and settings.
           </p>
         </section>
