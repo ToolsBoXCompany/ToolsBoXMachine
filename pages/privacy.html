@@ -266,9 +266,11 @@
             maximum of 24 hours and are automatically cleared every day at
             midnight (00:00 Europe/Paris time, CET or CEST depending on
             daylight saving time). Security alerts and ban decisions generated
-            locally by CrowdSec from visitor requests are subject to the same
-            maximum 24-hour period; internal CrowdSec logs are cleared at the
-            same time, and expired ban decisions are removed daily.
+            locally by CrowdSec from visitor requests are kept for a maximum of
+            24 hours: alerts are deleted during the daily midnight purge,
+            internal CrowdSec logs are cleared at the same time, and ban
+            decisions expire after at most 24 hours and are removed
+            automatically once expired.
           </p>
           <p>
             The CrowdSec instance is enrolled in CrowdSec's community
@@ -278,8 +280,9 @@
             address and related request context, to contribute to
             community threat intelligence. CrowdSec community blocklists of
             known malicious IP addresses are also downloaded to protect the
-            site; these downloaded lists are kept locally for up to 7 days
-            while they are current. CrowdSec is a French company; data shared
+            site; these downloaded entries expire after up to 7 days and
+            expired entries are removed at the next daily purge (at most about
+            8 days). CrowdSec is a French company; data shared
             with its Central API is processed under
             <a href="https://www.crowdsec.net/privacy-policy" target="_blank" rel="noopener noreferrer">CrowdSec's privacy policy</a>.
           </p>
@@ -386,9 +389,9 @@
             Website access logs and local CrowdSec alerts and decisions derived
             from visits are kept for a maximum of 24 hours and cleared every
             day at midnight (00:00 Europe/Paris time, CET or CEST depending on
-            daylight saving time). CrowdSec community blocklists are kept for
-            up to 7 days while they are current, and email correspondence is
-            kept as described above. Browser-local data is kept on your device
+            daylight saving time). CrowdSec community blocklist entries expire
+            after up to 7 days and are removed at the next daily purge (at most
+            about 8 days), and email correspondence is kept as described above. Browser-local data is kept on your device
             for the functionality you use and remains there until you delete
             it or clear the site's browser data. Data processed directly by the
             third-party providers (OVHcloud, Cloudflare, Spaceship, CrowdSec)
