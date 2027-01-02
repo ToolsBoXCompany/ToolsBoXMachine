@@ -420,6 +420,6 @@
     "qr": ["qr-reader", "blur", "password", "note"],
     "qr-reader": ["qr", "blur", "note"],
     "stopwatch": ["timer", "clock", "new-year-countdown", "keyboard-speed"],
-    "timer": ["stopwatch", "clock", "new-year-countdown", "keyboard-speed", "note"]
+    "timer": ["stopwatch", "clock", "new-year-countdown"]
   }
 }
