@@ -208,10 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const minutes = Math.floor((seconds % 3600) / 60);
     const secs = seconds % 60;
 
-    if (hours > 0) {
-      return `${pad(hours)}:${pad(minutes)}:${pad(secs)}`;
-    }
-    return `${pad(minutes)}:${pad(secs)}`;
+    return `${pad(hours)}:${pad(minutes)}:${pad(secs)}`;
   }
 
   function currentDisplayText() {
